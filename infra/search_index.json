@@ -1,0 +1,16 @@
+
+{
+  "name": "microsoft-museum-kb",
+  "fields": [
+    {"name": "id", "type": "Edm.String", "key": true, "filterable": false},
+    {"name": "title", "type": "Edm.String", "searchable": true, "filterable": true, "sortable": true, "facetable": true},
+    {"name": "product", "type": "Edm.String", "searchable": true, "filterable": true, "facetable": true},
+    {"name": "year", "type": "Edm.Int32", "filterable": true, "sortable": true, "facetable": true},
+    {"name": "date", "type": "Edm.String", "filterable": true, "sortable": true},
+    {"name": "content", "type": "Edm.String", "searchable": true},
+    {"name": "source_url", "type": "Edm.String", "filterable": false}
+  ],
+  "suggesters": [
+    {"name": "sg", "searchMode": "analyzingInfixMatching", "sourceFields": ["title", "product"]}
+  ]
+}

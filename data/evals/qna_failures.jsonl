@@ -1,0 +1,4 @@
+{"input": "When did Microsoft Azure become generally available and under which name?", "expected": {"must_include": ["2010", "Windows Azure"], "require_citation": true}, "tags": ["qna", "groundedness", "rename"]}
+{"input": "What year did the Surface line debut?", "expected": {"must_include": ["2012"], "require_citation": true}, "tags": ["qna", "surface"]}
+{"input": "Which speech recognition company did Microsoft acquire and when did the deal close?", "expected": {"must_include": ["Nuance", "2022"], "require_citation": true}, "tags": ["qna", "acquisitions"]}
+{"input": "When was the original Xbox released and what CPU architecture did it use?", "expected": {"must_include": ["2001", "Intel"], "require_citation": true}, "tags": ["qna", "xbox"]}

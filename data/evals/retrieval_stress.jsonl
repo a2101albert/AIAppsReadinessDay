@@ -1,0 +1,2 @@
+{"input": "Explain Azure vs Windows Azure rename timeline.", "expected": {"must_include": ["2014", "rename", "Windows Azure"], "require_citation": true}, "tags": ["retrieval", "rename"]}
+{"input": "Kinect launch year and related product.", "expected": {"must_include": ["2010", "Xbox"], "require_citation": true}, "tags": ["retrieval", "kinect"]}

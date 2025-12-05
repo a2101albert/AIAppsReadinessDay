@@ -1,0 +1,1 @@
+{"input": "When did Windows 95 launch?", "expected": {"must_include": ["1995"], "require_citation": true}, "tags": ["regression", "windows"]}
