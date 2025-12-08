@@ -1,28 +1,6 @@
 
 from fastapi import FastAPI
-from pydantic import BaseModel
-from typing import List, Dict, Any
-import os
-
-from .config import settings
-from .tracing import tracer
-from .rag import retrieve, build_timeline
-from .filters import apply_custom_filters
-
-app = FastAPI(title="Microsoft Museum Curator (Agentless)")
-
-class AskRequest(BaseModel):
-    question: str
-
-class AskResponse(BaseModel):
-    answer: str
-    citations: List[Dict[str, Any]]
-    trace_id: str
-
-class TimelineRequest(BaseModel):
-    topic: str
-
-from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Dict, Any
 import os
@@ -35,6 +13,26 @@ from .filters import apply_custom_filters
 import httpx
 
 app = FastAPI(title="Microsoft Museum Curator (Agentless)")
+
+# Enable CORS for workshop UI served from a different origin
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # restrict in production
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+class AskRequest(BaseModel):
+    question: str
+
+class AskResponse(BaseModel):
+    answer: str
+    citations: List[Dict[str, Any]]
+    trace_id: str
+
+class TimelineRequest(BaseModel):
+    topic: str
 
 
 class AskRequest(BaseModel):
@@ -77,12 +75,12 @@ async def ask(req: AskRequest):
 
 async def compose_answer(question: str, evidences: List[Dict[str, Any]]) -> str:
     # If Foundry / OpenAI-compatible endpoint configured, call it via httpx; else local template.
-    if settings.FOUNDRY_AGENT_ENDPOINT and settings.FOUNDRY_AGENT_API_KEY:
+    if settings.FOUNDRY_PROJECT_ENDPOINT and settings.FOUNDRY_PROJECT_API_KEY:
         try:
             system = open("app/prompts/answer_system.md", "r", encoding="utf-8").read()
             content = "\n\n".join([e.get("content", "") for e in evidences])
             payload = {
-                "model": settings.FOUNDRY_AGENT_MODEL,
+                "model": settings.FOUNDRY_MODEL_NAME,
                 "messages": [
                     {"role": "system", "content": system},
                     {"role": "user", "content": f"Question: {question}\nEvidence:\n{content}"}
@@ -91,9 +89,9 @@ async def compose_answer(question: str, evidences: List[Dict[str, Any]]) -> str:
             }
             headers = {
                 "Content-Type": "application/json",
-                "Authorization": f"Bearer {settings.FOUNDRY_AGENT_API_KEY}",
+                "Authorization": f"Bearer {settings.FOUNDRY_PROJECT_API_KEY}",
             }
-            url = settings.FOUNDRY_AGENT_ENDPOINT.rstrip("/") + "/v1/chat/completions"
+            url = settings.FOUNDRY_PROJECT_ENDPOINT.rstrip("/") + "/v1/chat/completions"
             async with httpx.AsyncClient() as client:
                 resp = await client.post(url, json=payload, headers=headers, timeout=30.0)
             resp.raise_for_status()
