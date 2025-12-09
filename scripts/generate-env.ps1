@@ -10,12 +10,19 @@ $envValues = azd env get-values | Out-String
 # Extract values using regex
 $azureOpenAIApiVersion = ($envValues | Select-String 'AZURE_OPENAI_API_VERSION="([^"]*)"').Matches.Groups[1].Value
 $azureAIProjectEndpoint = ($envValues | Select-String 'AZURE_AI_PROJECT_ENDPOINT="([^"]*)"').Matches.Groups[1].Value
+$azureAIEndpoint = ($envValues | Select-String 'AZURE_AI_ENDPOINT="([^"]*)"').Matches.Groups[1].Value
 # Use gpt-5-mini for primary model
 $azureAIModelDeploymentName = ($envValues | Select-String 'AZURE_AI_MODEL_DEPLOYMENT_NAME="([^"]*)"').Matches.Groups[1].Value
 # Use gpt-4.1-mini for web search model
 $webSearchModel = ($envValues | Select-String 'WEB_SEARCH_MODEL="([^"]*)"').Matches.Groups[1].Value
 $bingConnectionId = ($envValues | Select-String 'BING_CONNECTION_ID="([^"]*)"').Matches.Groups[1].Value
 $appInsightsConnectionString = ($envValues | Select-String 'APPLICATIONINSIGHTS_CONNECTION_STRING="([^"]*)"').Matches.Groups[1].Value
+
+# Azure AI Search
+$azureSearchEndpoint = ($envValues | Select-String 'AZURE_SEARCH_ENDPOINT="([^"]*)"').Matches.Groups[1].Value
+$azureSearchServiceName = ($envValues | Select-String 'AZURE_SEARCH_SERVICE_NAME="([^"]*)"').Matches.Groups[1].Value
+$azureSearchApiKey = ($envValues | Select-String 'AZURE_SEARCH_API_KEY="([^"]*)"').Matches.Groups[1].Value
+$azureEmbeddingDeploymentName = ($envValues | Select-String 'AZURE_EMBEDDING_DEPLOYMENT_NAME="([^"]*)"').Matches.Groups[1].Value
 
 # Check if .env already exists
 if (Test-Path ".env") {
@@ -27,18 +34,14 @@ if (Test-Path ".env") {
 $envContent = @"
 AZURE_OPENAI_API_VERSION=$azureOpenAIApiVersion
 AZURE_AI_PROJECT_ENDPOINT=$azureAIProjectEndpoint
+AZURE_AI_ENDPOINT=$azureAIEndpoint
 AZURE_AI_MODEL_DEPLOYMENT_NAME=$azureAIModelDeploymentName
-WEB_SEARCH_MODEL=$webSearchModel
 
-# Bing Search (from Microsoft Foundry connected resources)
-# TODO: Change back to BING_CONNECTION_NAME once SDK bug is fixed (currently requires full resource ID)
-BING_CONNECTION_ID=$bingConnectionId
-
-# Calendar Storage
-CALENDAR_STORAGE_PATH=./data/calendars
-
-# A2A Agent (optional - for calendar integration)
-# A2A_AGENT_HOST=http://localhost:10007
+# Azure AI Search
+AZURE_SEARCH_ENDPOINT=$azureSearchEndpoint
+AZURE_SEARCH_API_KEY=$azureSearchApiKey
+AZURE_SEARCH_INDEX=microsoft-museum-kb
+AZURE_EMBEDDING_DEPLOYMENT_NAME=$azureEmbeddingDeploymentName
 
 # MCP Sequential Thinking Tools
 MAX_HISTORY_SIZE=1000
@@ -59,9 +62,10 @@ Write-Host ""
 Write-Host "📝 Configuration details:" -ForegroundColor Cyan
 Write-Host "   - Azure OpenAI API Version: $azureOpenAIApiVersion" -ForegroundColor Cyan
 Write-Host "   - AI Project Endpoint: $azureAIProjectEndpoint" -ForegroundColor Cyan
+Write-Host "   - AI Endpoint: $azureAIEndpoint" -ForegroundColor Cyan
 Write-Host "   - Model Deployment: $azureAIModelDeploymentName" -ForegroundColor Cyan
-Write-Host "   - Web Search Model: $webSearchModel" -ForegroundColor Cyan
-Write-Host "   - Bing Connection ID: $bingConnectionId" -ForegroundColor Cyan
+Write-Host "   - Search Endpoint: $azureSearchEndpoint" -ForegroundColor Cyan
+Write-Host "   - Embedding Model: $azureEmbeddingDeploymentName" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "🔐 Authentication:" -ForegroundColor Yellow
 Write-Host "   - This configuration uses Azure credential authentication (no API key)" -ForegroundColor Yellow

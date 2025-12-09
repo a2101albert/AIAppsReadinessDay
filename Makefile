@@ -1,4 +1,4 @@
-.PHONY: install lint lint-fix format typecheck check test dev clean help
+.PHONY: install lint lint-fix format typecheck check test dev clean help index
 
 # Default target
 help:
@@ -11,6 +11,7 @@ help:
 	@echo "  check      - Run all checks (lint + typecheck)"
 	@echo "  test       - Run pytest"
 	@echo "  dev        - Start development server"
+	@echo "  index      - Create/update Azure AI Search index and ingest documents"
 	@echo "  clean      - Remove cache files"
 
 # Install dependencies
@@ -42,6 +43,10 @@ test:
 # Start development server
 dev:
 	uv run uvicorn app.main:app --reload
+
+# Create/update Azure AI Search index and ingest documents
+index:
+	uv run python infra/ingest_search.py
 
 # Clean cache files
 clean:

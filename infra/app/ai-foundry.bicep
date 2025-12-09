@@ -12,6 +12,13 @@ param modelVersion string = '2025-08-07'
 param modelSkuName string = 'GlobalStandard'
 param modelCapacity int = 100
 
+// Embedding model deployment parameters
+param embeddingModelName string = 'text-embedding-ada-002'
+param embeddingModelFormat string = 'OpenAI'
+param embeddingModelVersion string = '2'
+param embeddingModelSkuName string = 'Standard'
+param embeddingModelCapacity int = 120
+
 
 
 // Deploy AI Services Account (AI Foundry Hub)
@@ -74,7 +81,26 @@ resource modelDeployment 'Microsoft.CognitiveServices/accounts/deployments@2025-
   }
 }
 
-
+// Deploy embedding model for vector search
+#disable-next-line BCP081
+resource embeddingModelDeployment 'Microsoft.CognitiveServices/accounts/deployments@2025-09-01' = {
+  parent: account
+  name: embeddingModelName
+  sku: {
+    capacity: embeddingModelCapacity
+    name: embeddingModelSkuName
+  }
+  properties: {
+    model: {
+      name: embeddingModelName
+      format: embeddingModelFormat
+      version: embeddingModelVersion
+    }
+  }
+  dependsOn: [
+    modelDeployment
+  ]
+}
 
 output accountName string = account.name
 output projectName string = project.name
@@ -82,3 +108,4 @@ output accountEndpoint string = account.properties.endpoint
 output accountId string = account.id
 output projectId string = project.id
 output modelDeploymentName string = modelDeployment.name
+output embeddingModelDeploymentName string = embeddingModelDeployment.name

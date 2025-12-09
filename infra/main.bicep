@@ -41,12 +41,12 @@ param environmentName string
 param location string = 'swedencentral'
 
 // Infrastructure resource parameters
-param containerAppName string = ''
 param containerRegistryName string = ''
 param appUserAssignedIdentityName string = ''
 param applicationInsightsName string = ''
 param logAnalyticsName string = ''
 param resourceGroupName string = ''
+param searchServiceName string = ''
 
 // Principal ID of the user running azd up (for development access)
 param principalId string = ''
@@ -82,6 +82,19 @@ param modelSkuName string = 'GlobalStandard'
 @description('The capacity of the model deployment in TPM')
 param modelCapacity int = 400
 
+// Embedding model deployment parameters
+@description('The name of the embedding model to deploy')
+param embeddingModelName string = 'text-embedding-ada-002'
+
+@description('The version of the embedding model')
+param embeddingModelVersion string = '2'
+
+@description('The SKU name for the embedding model deployment')
+param embeddingModelSkuName string = 'Standard'
+
+@description('The capacity of the embedding model deployment in TPM')
+param embeddingModelCapacity int = 120
+
 // --- Load abbreviations and generate unique names ---
 var abbrs = loadJsonContent('./abbreviations.json')
 var resourceToken = toLower(uniqueString(subscription().id, environmentName, location))
@@ -113,6 +126,10 @@ module aiFoundry './app/ai-foundry.bicep' = {
     modelFormat: modelFormat
     modelSkuName: modelSkuName
     modelCapacity: modelCapacity
+    embeddingModelName: embeddingModelName
+    embeddingModelVersion: embeddingModelVersion
+    embeddingModelSkuName: embeddingModelSkuName
+    embeddingModelCapacity: embeddingModelCapacity
     location: location
     tags: tags
   }
@@ -185,6 +202,63 @@ module aiFoundryRoleAssignmentUser 'app/rbac/ai-foundry-access.bicep' = if (!emp
   }
 }
 
+// =================================================================
+// STEP 3: DEPLOY AZURE AI SEARCH WITH INTEGRATED VECTORIZATION
+// =================================================================
+
+// Deploy Azure AI Search service with system-assigned managed identity
+module searchService './app/search.bicep' = {
+  name: 'search-${resourceToken}'
+  scope: rg
+  params: {
+    name: !empty(searchServiceName) ? searchServiceName : '${abbrs.searchSearchServices}${resourceToken}'
+    location: location
+    tags: tags
+    sku: 'basic'
+    semanticSearch: 'free'
+  }
+}
+
+// Grant Cognitive Services OpenAI User role to Search service for integrated vectorization
+// This allows the Search service's managed identity to call the embedding model
+var CognitiveServicesOpenAIUserRole = '5e0bd9bd-7b93-4f28-af87-19fc36ad61bd'
+module searchToAIFoundryRoleAssignment 'app/rbac/ai-foundry-access.bicep' = {
+  name: 'search-ai-foundry-rbac-${resourceToken}'
+  scope: rg
+  params: {
+    aiAccountName: aiFoundry.outputs.accountName
+    roleDefinitionID: CognitiveServicesOpenAIUserRole
+    principalID: searchService.outputs.principalId
+    principalType: 'ServicePrincipal'
+  }
+}
+
+// Grant Search Index Data Contributor to the logged-in user (for development)
+var SearchIndexDataContributorRole = '8ebe5a00-799e-43f5-93ac-243d3dce84a7'
+module searchRoleAssignmentUser 'app/rbac/search-access.bicep' = if (!empty(principalId)) {
+  name: 'search-user-rbac-${resourceToken}'
+  scope: rg
+  params: {
+    searchServiceName: searchService.outputs.name
+    roleDefinitionID: SearchIndexDataContributorRole
+    principalID: principalId
+    principalType: 'User'
+  }
+}
+
+// Grant Search Service Contributor to the logged-in user (for development)
+var SearchServiceContributorRole = '7ca78c08-252a-4471-8644-bb5ff32d4ba0'
+module searchServiceContributorRoleAssignmentUser 'app/rbac/search-access.bicep' = if (!empty(principalId)) {
+  name: 'search-service-contributor-rbac-${resourceToken}'
+  scope: rg
+  params: {
+    searchServiceName: searchService.outputs.name
+    roleDefinitionID: SearchServiceContributorRole
+    principalID: principalId
+    principalType: 'User'
+  }
+}
+
 
 // ==================================
 // Outputs
@@ -215,3 +289,16 @@ output APPLICATIONINSIGHTS_CONNECTION_STRING string = monitoring.outputs.applica
 
 @description('The Azure OpenAI API version to use.')
 output AZURE_OPENAI_API_VERSION string = 'preview'
+
+@description('The name of the Azure AI Search service.')
+output AZURE_SEARCH_SERVICE_NAME string = searchService.outputs.name
+
+@description('The endpoint for the Azure AI Search service.')
+output AZURE_SEARCH_ENDPOINT string = searchService.outputs.endpoint
+
+@description('The API key for the Azure AI Search service.')
+#disable-next-line outputs-should-not-contain-secrets
+output AZURE_SEARCH_API_KEY string = searchService.outputs.apiKey
+
+@description('The name of the embedding model deployment.')
+output AZURE_EMBEDDING_DEPLOYMENT_NAME string = aiFoundry.outputs.embeddingModelDeploymentName

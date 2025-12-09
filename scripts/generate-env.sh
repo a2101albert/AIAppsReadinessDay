@@ -7,12 +7,19 @@ echo ""
 echo "Getting environment values from azd..."
 AZURE_OPENAI_API_VERSION=$(azd env get-values | grep AZURE_OPENAI_API_VERSION | cut -d'"' -f2)
 AZURE_AI_PROJECT_ENDPOINT=$(azd env get-values | grep AZURE_AI_PROJECT_ENDPOINT | cut -d'"' -f2)
+AZURE_AI_ENDPOINT=$(azd env get-values | grep AZURE_AI_ENDPOINT | cut -d'"' -f2)
 # Use gpt-5-mini for primary model
 AZURE_AI_MODEL_DEPLOYMENT_NAME=$(azd env get-values | grep AZURE_AI_MODEL_DEPLOYMENT_NAME | cut -d'"' -f2)
 # Use gpt-4.1-mini for web search model
 WEB_SEARCH_MODEL=$(azd env get-values | grep WEB_SEARCH_MODEL | cut -d'"' -f2)
 BING_CONNECTION_ID=$(azd env get-values | grep BING_CONNECTION_ID | cut -d'"' -f2)
 APPLICATIONINSIGHTS_CONNECTION_STRING=$(azd env get-values | grep APPLICATIONINSIGHTS_CONNECTION_STRING | cut -d'"' -f2)
+
+# Azure AI Search
+AZURE_SEARCH_ENDPOINT=$(azd env get-values | grep AZURE_SEARCH_ENDPOINT | cut -d'"' -f2)
+AZURE_SEARCH_SERVICE_NAME=$(azd env get-values | grep AZURE_SEARCH_SERVICE_NAME | cut -d'"' -f2)
+AZURE_SEARCH_API_KEY=$(azd env get-values | grep AZURE_SEARCH_API_KEY | cut -d'"' -f2)
+AZURE_EMBEDDING_DEPLOYMENT_NAME=$(azd env get-values | grep AZURE_EMBEDDING_DEPLOYMENT_NAME | cut -d'"' -f2)
 
 # Check if .env already exists
 if [ -f ".env" ]; then
@@ -24,18 +31,14 @@ fi
 cat > .env << EOF
 AZURE_OPENAI_API_VERSION=$AZURE_OPENAI_API_VERSION
 AZURE_AI_PROJECT_ENDPOINT=$AZURE_AI_PROJECT_ENDPOINT
+AZURE_AI_ENDPOINT=$AZURE_AI_ENDPOINT
 AZURE_AI_MODEL_DEPLOYMENT_NAME=$AZURE_AI_MODEL_DEPLOYMENT_NAME
-WEB_SEARCH_MODEL=$WEB_SEARCH_MODEL
 
-# Bing Search (from Microsoft Foundry connected resources)
-# TODO: Change back to BING_CONNECTION_NAME once SDK bug is fixed (currently requires full resource ID)
-BING_CONNECTION_ID=$BING_CONNECTION_ID
-
-# Calendar Storage
-CALENDAR_STORAGE_PATH=./data/calendars
-
-# A2A Agent (optional - for calendar integration)
-# A2A_AGENT_HOST=http://localhost:10007
+# Azure AI Search
+AZURE_SEARCH_ENDPOINT=$AZURE_SEARCH_ENDPOINT
+AZURE_SEARCH_API_KEY=$AZURE_SEARCH_API_KEY
+AZURE_SEARCH_INDEX=microsoft-museum-kb
+AZURE_EMBEDDING_DEPLOYMENT_NAME=$AZURE_EMBEDDING_DEPLOYMENT_NAME
 
 # MCP Sequential Thinking Tools
 MAX_HISTORY_SIZE=1000
@@ -53,9 +56,10 @@ echo ""
 echo "📝 Configuration details:"
 echo "   - Azure OpenAI API Version: $AZURE_OPENAI_API_VERSION"
 echo "   - AI Project Endpoint: $AZURE_AI_PROJECT_ENDPOINT"
+echo "   - AI Endpoint: $AZURE_AI_ENDPOINT"
 echo "   - Model Deployment: $AZURE_AI_MODEL_DEPLOYMENT_NAME"
-echo "   - Web Search Model: $WEB_SEARCH_MODEL"
-echo "   - Bing Connection ID: $BING_CONNECTION_ID"
+echo "   - Search Endpoint: $AZURE_SEARCH_ENDPOINT"
+echo "   - Embedding Model: $AZURE_EMBEDDING_DEPLOYMENT_NAME"
 echo ""
 echo "🔐 Authentication:"
 echo "   - This configuration uses Azure credential authentication (no API key)"

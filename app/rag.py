@@ -47,6 +47,7 @@ LOCAL_KB = _load_local_kb()
 
 def retrieve(question: str, top_k: int | None = None) -> list[dict[str, Any]]:
     """Retrieve passages from Azure AI Search if configured, else local KB.
+    Supports hybrid search (keyword + vector) when vectorizer is configured.
     Returns list of dict {content, source_url, title, score}
     """
     top_k = top_k or settings.TOP_K
@@ -58,9 +59,32 @@ def retrieve(question: str, top_k: int | None = None) -> list[dict[str, Any]]:
             try:
                 from azure.core.credentials import AzureKeyCredential
                 from azure.search.documents import SearchClient
+                from azure.search.documents.models import VectorizableTextQuery
 
                 client = SearchClient(settings.AZURE_SEARCH_ENDPOINT, settings.AZURE_SEARCH_INDEX, AzureKeyCredential(settings.AZURE_SEARCH_API_KEY))
-                search_results = client.search(question, query_type="simple")
+                
+                # Try hybrid search (keyword + vector) using integrated vectorization
+                # The vectorizer configured in the index will convert the text query to a vector
+                try:
+                    vector_query = VectorizableTextQuery(
+                        text=question,
+                        k_nearest_neighbors=top_k,
+                        fields="content_vector",
+                        weight=0.5  # Balance keyword and vector results
+                    )
+                    search_results = client.search(
+                        search_text=question,
+                        vector_queries=[vector_query],
+                        query_type="simple",
+                        top=top_k
+                    )
+                    span.set_attribute("search_type", "hybrid")
+                except Exception:
+                    # Fallback to keyword-only search if vector search fails
+                    # (e.g., vectorizer not configured or index doesn't have vector field)
+                    search_results = client.search(question, query_type="simple", top=top_k)
+                    span.set_attribute("search_type", "keyword")
+                
                 for doc in search_results:
                     results.append({
                         "content": doc.get("content", ""),

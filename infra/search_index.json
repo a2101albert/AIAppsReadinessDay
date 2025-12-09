@@ -8,9 +8,52 @@
     {"name": "year", "type": "Edm.Int32", "filterable": true, "sortable": true, "facetable": true},
     {"name": "date", "type": "Edm.String", "filterable": true, "sortable": true},
     {"name": "content", "type": "Edm.String", "searchable": true},
-    {"name": "source_url", "type": "Edm.String", "filterable": false}
+    {"name": "source_url", "type": "Edm.String", "filterable": false},
+    {
+      "name": "content_vector",
+      "type": "Collection(Edm.Single)",
+      "searchable": true,
+      "filterable": false,
+      "sortable": false,
+      "facetable": false,
+      "retrievable": true,
+      "dimensions": 1536,
+      "vectorSearchProfile": "vector-profile-hnsw"
+    }
   ],
   "suggesters": [
     {"name": "sg", "searchMode": "analyzingInfixMatching", "sourceFields": ["title", "product"]}
-  ]
+  ],
+  "vectorSearch": {
+    "algorithms": [
+      {
+        "name": "hnsw-algorithm",
+        "kind": "hnsw",
+        "hnswParameters": {
+          "m": 4,
+          "efConstruction": 400,
+          "efSearch": 500,
+          "metric": "cosine"
+        }
+      }
+    ],
+    "profiles": [
+      {
+        "name": "vector-profile-hnsw",
+        "algorithm": "hnsw-algorithm",
+        "vectorizer": "openai-vectorizer"
+      }
+    ],
+    "vectorizers": [
+      {
+        "name": "openai-vectorizer",
+        "kind": "azureOpenAI",
+        "azureOpenAIParameters": {
+          "resourceUri": "${AZURE_AI_ENDPOINT}",
+          "deploymentId": "${AZURE_EMBEDDING_DEPLOYMENT_NAME}",
+          "modelName": "text-embedding-ada-002"
+        }
+      }
+    ]
+  }
 }

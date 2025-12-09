@@ -4,5 +4,6 @@
     "operationalInsightsWorkspaces": "log-",
     "insightsComponents": "appi-",
     "containerRegistryRegistries": "cr",
-    "appContainerApps": "ca-"
+    "appContainerApps": "ca-",
+    "searchSearchServices": "srch-"
 }
