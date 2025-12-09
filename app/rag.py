@@ -55,7 +55,7 @@ def retrieve(question: str, top_k: int = None) -> List[Dict[str, Any]]:
             try:
                 from azure.search.documents import SearchClient
                 from azure.core.credentials import AzureKeyCredential
-                client = SearchClient(settings.AZURE_SEARCH_ENDPOINT, settings.AZURE_SEARCH_INDEX, AzureKeyCredential(settings.AZURE_SEARCH_API_KEY))
+                client = SearchClient(settings.AZURE_SEARCH_ENDPOINT, settings.AZURE_SEARCH_INDEX_NAME, AzureKeyCredential(settings.AZURE_SEARCH_API_KEY))
                 search_results = client.search(question, query_type="simple")
                 for doc in search_results:
                     results.append({
