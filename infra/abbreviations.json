@@ -1,0 +1,8 @@
+{
+    "resourcesResourceGroups": "rg-",
+    "managedIdentityUserAssignedIdentities": "id-",
+    "operationalInsightsWorkspaces": "log-",
+    "insightsComponents": "appi-",
+    "containerRegistryRegistries": "cr",
+    "appContainerApps": "ca-"
+}

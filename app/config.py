@@ -5,20 +5,23 @@ from dotenv import load_dotenv
 load_dotenv()
 
 class Settings:
-    # Foundry Agent / OpenAI-compatible endpoint settings.
-    # Prefer FOUNDRY_AGENT_* names but fall back to the older AZURE_OPENAI_* names
-    FOUNDRY_PROJECT_ENDPOINT = os.getenv("FOUNDRY_PROJECT_ENDPOINT")
-    FOUNDRY_PROJECT_API_KEY = os.getenv("FOUNDRY_PROJECT_API_KEY") 
-    FOUNDRY_MODEL_NAME = os.getenv("FOUNDRY_MODEL_NAME")
+    # Azure AI Foundry settings (aligned with Bicep outputs)
+    AZURE_AI_PROJECT_ENDPOINT = os.getenv("AZURE_AI_PROJECT_ENDPOINT")
+    AZURE_AI_MODEL_DEPLOYMENT_NAME = os.getenv("AZURE_AI_MODEL_DEPLOYMENT_NAME")
+    AZURE_OPENAI_API_VERSION = os.getenv("AZURE_OPENAI_API_VERSION", "preview")
 
+    # Azure AI Search settings
     AZURE_SEARCH_ENDPOINT = os.getenv("AZURE_SEARCH_ENDPOINT")
     AZURE_SEARCH_API_KEY = os.getenv("AZURE_SEARCH_API_KEY")
-    AZURE_SEARCH_INDEX_NAME = os.getenv("AZURE_SEARCH_INDEX_NAME", "microsoft-museum-kb")
+    AZURE_SEARCH_INDEX = os.getenv("AZURE_SEARCH_INDEX", "microsoft-museum-kb")
 
+    # RAG configuration
     TOP_K = int(os.getenv("TOP_K", "3"))
     CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "256"))
     USE_SEMANTIC_RERANK = os.getenv("USE_SEMANTIC_RERANK", "false").lower() == "true"
 
+    # Tracing
     OTLP_ENDPOINT = os.getenv("OTLP_ENDPOINT")
+    APPLICATIONINSIGHTS_CONNECTION_STRING = os.getenv("APPLICATIONINSIGHTS_CONNECTION_STRING")
 
 settings = Settings()

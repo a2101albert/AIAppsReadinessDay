@@ -3,7 +3,7 @@
 Ingest Markdown KB files from ./data/kb into Azure AI Search.
 Usage:
   python infra/ingest_search.py
-Requires env vars (see .env.example): AZURE_SEARCH_ENDPOINT, AZURE_SEARCH_API_KEY, AZURE_SEARCH_INDEX
+Requires env vars (see .env): AZURE_SEARCH_ENDPOINT, AZURE_SEARCH_API_KEY, AZURE_SEARCH_INDEX
 """
 import os, glob, uuid
 from dotenv import load_dotenv
@@ -26,8 +26,7 @@ for path in glob.glob(os.path.join("data", "kb", "*.md")):
     with open(path, 'r', encoding='utf-8') as f:
         text = f.read()
     # simple split by paragraphs
-    parts = [p.strip() for p in text.split('
-') if p.strip()]
+    parts = [p.strip() for p in text.split('\n\n') if p.strip()]
     for i, part in enumerate(parts):
         if part.startswith('Source:'):
             source_url = part.replace('Source: ', '')

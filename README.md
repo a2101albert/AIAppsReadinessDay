@@ -13,13 +13,38 @@ A hands-on lab app to practice **Retrieval-Augmented Generation (RAG)**, **conte
 
 ## Quickstart
 
+### Option 1: Deploy to Azure (Recommended)
+
 ```bash
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+# Install Azure Developer CLI: https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd
+# Login to Azure
+azd auth login
+
+# Provision infrastructure and deploy
+azd up
+```
+
+This will:
+1. Provision Azure AI Foundry, Container Registry, and Application Insights
+2. Generate a `.env` file with all required configuration
+3. Install Python dependencies with `uv sync`
+4. (Optional) Ingest KB data into Azure AI Search if configured
+
+Note, if powershell fails to run (vscode with git bash for example), just run post-provision scripts that generate the .env manually ./scripts/generate-env.sh
+
+### Option 2: Local Development Only
+
+```bash
+# Install uv if you haven't already: https://docs.astral.sh/uv/getting-started/installation/
+uv sync
 cp .env.example .env
-# Edit .env with your Azure endpoints/keys
-uvicorn app.main:app --reload
+# Edit .env with your Azure endpoints (or leave empty for local fallback)
+```
+
+### Run the Application
+
+```bash
+uv run uvicorn app.main:app --reload
 ```
 
 Open: http://localhost:8000/docs
@@ -34,11 +59,24 @@ Make sure the "Backend URL" in the footer points to http://localhost:8000
 
 
 ## Environment Variables
-See `.env.example`. Required for cloud-powered runs:
-- **FOUNDRY_AGENT_ENDPOINT**, **FOUNDRY_AGENT_API_KEY**, **FOUNDRY_AGENT_MODEL**
-- **AZURE_SEARCH_ENDPOINT**, **AZURE_SEARCH_API_KEY**, **AZURE_SEARCH_INDEX**
 
-If these are **not** set, the app falls back to **local retrieval** from `data/kb/*.md` and produces answers using a simple template (useful offline, but designed to fail baseline evaluations).
+After running `azd up`, a `.env` file is automatically generated with these variables:
+
+| Variable | Description |
+|----------|-------------|
+| `AZURE_AI_PROJECT_ENDPOINT` | Azure AI Foundry project endpoint |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Deployed model name (e.g., gpt-5-mini) |
+| `AZURE_OPENAI_API_VERSION` | API version (default: preview) |
+| `APPLICATIONINSIGHTS_CONNECTION_STRING` | For tracing/monitoring |
+
+**Optional (for Azure AI Search):**
+- `AZURE_SEARCH_ENDPOINT` – Azure AI Search service endpoint
+- `AZURE_SEARCH_API_KEY` – Azure AI Search admin key
+- `AZURE_SEARCH_INDEX` – Index name (default: microsoft-museum-kb)
+
+**Authentication:** The app uses `DefaultAzureCredential` (Entra ID). Ensure you're logged in with `az login` and have the **Cognitive Services OpenAI User** role on the AI Foundry resource.
+
+If Azure variables are **not** set, the app falls back to **local retrieval** from `data/kb/*.md` and produces answers using a simple template (useful offline, but designed to fail baseline evaluations).
 
 ## Endpoints
 - `POST /ask` → `{ question: string }` → `{ answer, citations, trace_id }`
