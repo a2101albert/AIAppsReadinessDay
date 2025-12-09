@@ -3,7 +3,7 @@
 Ingest Markdown KB files from ./data/kb into Azure AI Search.
 Usage:
   python infra/ingest_search.py
-Requires env vars (see .env.example): AZURE_SEARCH_ENDPOINT, AZURE_SEARCH_API_KEY, AZURE_SEARCH_INDEX
+Requires env vars (see .env): AZURE_SEARCH_ENDPOINT, AZURE_SEARCH_API_KEY, AZURE_SEARCH_INDEX
 """
 import os, glob, uuid, re, json
 from dotenv import load_dotenv
@@ -83,25 +83,24 @@ for path in glob.glob(os.path.join("data", "kb", "*.md")):
     title = os.path.basename(path).replace('.md','')
     with open(path, 'r', encoding='utf-8') as f:
         text = f.read()
-    # simple split by paragraphs
-        # split by two or more newlines to get logical chunks
-        parts = [p.strip() for p in re.split(r"\n{2,}", text) if p.strip()]
+    # split by two or more newlines to get logical chunks
+    parts = [p.strip() for p in re.split(r"\n{2,}", text) if p.strip()]
     for i, part in enumerate(parts):
-            # extract Source: line anywhere in the chunk
-            m = re.search(r"^Source:\s*(.+)$", part, flags=re.MULTILINE)
-            source_url = m.group(1).strip() if m else ''
-            # remove Source line from content
-            content = re.sub(r"^Source:\s*.+$", "", part, flags=re.MULTILINE).strip()
-            doc = {
-                "id": f"{title}-{i}-{uuid.uuid4().hex[:8]}",
-                "title": title,
-                "product": title,
-                "year": 0,
-                "date": "",
-                "content": content,
-                "source_url": source_url,
-            }
-            batch.append(doc)
+        # extract Source: line anywhere in the chunk
+        m = re.search(r"^Source:\s*(.+)$", part, flags=re.MULTILINE)
+        source_url = m.group(1).strip() if m else ''
+        # remove Source line from content
+        content = re.sub(r"^Source:\s*.+$", "", part, flags=re.MULTILINE).strip()
+        doc = {
+            "id": f"{title}-{i}-{uuid.uuid4().hex[:8]}",
+            "title": title,
+            "product": title,
+            "year": 0,
+            "date": "",
+            "content": content,
+            "source_url": source_url,
+        }
+        batch.append(doc)
 
 print(f"Uploading {len(batch)} documents to index '{INDEX}'...")
 result = client.upload_documents(documents=batch)

@@ -74,30 +74,34 @@ async def ask(req: AskRequest):
 
 
 async def compose_answer(question: str, evidences: List[Dict[str, Any]]) -> str:
-    # If Foundry / OpenAI-compatible endpoint configured, call it via httpx; else local template.
-    if settings.FOUNDRY_PROJECT_ENDPOINT and settings.FOUNDRY_PROJECT_API_KEY:
+    # If Azure AI Foundry endpoint configured, call it via Azure SDK; else local template.
+    if settings.AZURE_AI_PROJECT_ENDPOINT:
         try:
+            from azure.identity import DefaultAzureCredential
+            from azure.ai.inference import ChatCompletionsClient
+            from azure.ai.inference.models import SystemMessage, UserMessage
+            
             system = open("app/prompts/answer_system.md", "r", encoding="utf-8").read()
             content = "\n\n".join([e.get("content", "") for e in evidences])
-            payload = {
-                "model": settings.FOUNDRY_MODEL_NAME,
-                "messages": [
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": f"Question: {question}\nEvidence:\n{content}"}
+            
+            # Use Azure SDK with DefaultAzureCredential (Entra ID auth)
+            credential = DefaultAzureCredential()
+            endpoint = settings.AZURE_AI_PROJECT_ENDPOINT.rstrip("/")
+            client = ChatCompletionsClient(
+                endpoint=endpoint,
+                credential=credential,
+                credential_scopes=["https://cognitiveservices.azure.com/.default"]
+            )
+            
+            response = client.complete(
+                model=settings.AZURE_AI_MODEL_DEPLOYMENT_NAME,
+                messages=[
+                    SystemMessage(content=system),
+                    UserMessage(content=f"Question: {question}\nEvidence:\n{content}")
                 ],
-                "temperature": 0.2,
-            }
-            headers = {
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {settings.FOUNDRY_PROJECT_API_KEY}",
-            }
-            url = settings.FOUNDRY_PROJECT_ENDPOINT.rstrip("/") + "/v1/chat/completions"
-            async with httpx.AsyncClient() as client:
-                resp = await client.post(url, json=payload, headers=headers, timeout=30.0)
-            resp.raise_for_status()
-            data = resp.json()
-            # OpenAI-compatible response: data['choices'][0]['message']['content']
-            return data.get("choices", [])[0].get("message", {}).get("content", "")
+                temperature=0.2,
+            )
+            return response.choices[0].message.content
         except Exception:
             # fall through to local template on any error
             pass
