@@ -1,12 +1,18 @@
 from __future__ import annotations
 
+import logging
 import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from opentelemetry import trace
+
 from .config import settings
 from .tracing import tracer
+
+# Logger for custom events - these will appear in Application Insights as traces/customEvents
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -52,10 +58,20 @@ def retrieve(question: str, top_k: int | None = None) -> list[dict[str, Any]]:
     """
     top_k = top_k or settings.TOP_K
     with tracer.start_as_current_span("retrieve_documents") as span:
+        span.set_attribute("question", question)
         span.set_attribute("top_k", top_k)
         span.set_attribute("chunk_size", settings.CHUNK_SIZE)
         results: list[dict[str, Any]] = []
+        
+        # Get current trace context for correlation
+        current_span = trace.get_current_span()
+        trace_id = format(current_span.get_span_context().trace_id, '032x')
+        
         if settings.AZURE_SEARCH_ENDPOINT and settings.AZURE_SEARCH_API_KEY:
+            span.set_attribute("search_backend", "azure_ai_search")
+            span.set_attribute("search_endpoint", settings.AZURE_SEARCH_ENDPOINT)
+            span.set_attribute("search_index", settings.AZURE_SEARCH_INDEX)
+            
             try:
                 from azure.core.credentials import AzureKeyCredential
                 from azure.search.documents import SearchClient
@@ -64,13 +80,12 @@ def retrieve(question: str, top_k: int | None = None) -> list[dict[str, Any]]:
                 client = SearchClient(settings.AZURE_SEARCH_ENDPOINT, settings.AZURE_SEARCH_INDEX, AzureKeyCredential(settings.AZURE_SEARCH_API_KEY))
                 
                 # Try hybrid search (keyword + vector) using integrated vectorization
-                # The vectorizer configured in the index will convert the text query to a vector
                 try:
                     vector_query = VectorizableTextQuery(
                         text=question,
                         k_nearest_neighbors=top_k,
                         fields="content_vector",
-                        weight=0.5  # Balance keyword and vector results
+                        weight=0.5
                     )
                     search_results = client.search(
                         search_text=question,
@@ -79,23 +94,78 @@ def retrieve(question: str, top_k: int | None = None) -> list[dict[str, Any]]:
                         top=top_k
                     )
                     span.set_attribute("search_type", "hybrid")
-                except Exception:
-                    # Fallback to keyword-only search if vector search fails
-                    # (e.g., vectorizer not configured or index doesn't have vector field)
+                    logger.info("Search executed", extra={
+                        "custom_dimensions": {
+                            "event_type": "search_executed",
+                            "search_type": "hybrid",
+                            "query": question,
+                            "trace_id": trace_id
+                        }
+                    })
+                except Exception as vector_err:
                     search_results = client.search(question, query_type="simple", top=top_k)
                     span.set_attribute("search_type", "keyword")
+                    logger.warning("Vector search fallback to keyword", extra={
+                        "custom_dimensions": {
+                            "event_type": "vector_search_fallback",
+                            "reason": str(vector_err),
+                            "query": question,
+                            "trace_id": trace_id
+                        }
+                    })
                 
                 for doc in search_results:
+                    score = doc.get("@search.score", 0.0)
                     results.append({
                         "content": doc.get("content", ""),
                         "source_url": doc.get("source_url", ""),
                         "title": doc.get("title", ""),
-                        "score": doc.get("@search.score", 0.0)
+                        "score": score
                     })
+                
+                # Log search results - these appear as traces in the transaction
+                if results:
+                    logger.info("Documents found", extra={
+                        "custom_dimensions": {
+                            "event_type": "documents_found",
+                            "count": len(results),
+                            "titles": ", ".join([r["title"] for r in results[:5]]),
+                            "top_score": results[0]["score"] if results else 0.0,
+                            "query": question,
+                            "trace_id": trace_id
+                        }
+                    })
+                else:
+                    logger.warning("No documents found", extra={
+                        "custom_dimensions": {
+                            "event_type": "no_documents_found",
+                            "query": question,
+                            "trace_id": trace_id
+                        }
+                    })
+                    
             except Exception as e:
                 span.record_exception(e)
+                span.set_attribute("search_error", str(e))
+                logger.error("Search failed", extra={
+                    "custom_dimensions": {
+                        "event_type": "search_failed",
+                        "error": str(e),
+                        "error_type": type(e).__name__,
+                        "query": question,
+                        "trace_id": trace_id
+                    }
+                })
         else:
-            # naive local retrieval: rank by substring count (very weak)
+            span.set_attribute("search_backend", "local_kb")
+            logger.info("Using local KB fallback", extra={
+                "custom_dimensions": {
+                    "event_type": "using_local_fallback",
+                    "reason": "Azure Search not configured",
+                    "trace_id": trace_id
+                }
+            })
+            
             for p in LOCAL_KB:
                 score = sum(1 for w in question.lower().split() if w in p.content.lower())
                 results.append({
@@ -104,8 +174,16 @@ def retrieve(question: str, top_k: int | None = None) -> list[dict[str, Any]]:
                     "title": p.title,
                     "score": float(score)
                 })
+            
         results = sorted(results, key=lambda r: r.get("score", 0.0), reverse=True)[:top_k]
-        span.set_attribute("evidence_count", len(results))
+        
+        # Final result summary
+        span.set_attribute("documents_retrieved", len(results))
+        span.set_attribute("has_results", len(results) > 0)
+        if results:
+            span.set_attribute("result_titles", ", ".join([r["title"] for r in results]))
+            span.set_attribute("top_score", results[0]["score"])
+        
         return results
 
 
