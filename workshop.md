@@ -7,11 +7,25 @@
 3. Start server: `uvicorn app.main:app --reload` → open http://localhost:8000/docs.
 
 ## Baseline Evals (20–30 min)
-1. In Azure AI Foundry, create an **Evaluation Job** targeting your app’s public URL (or via `ngrok` if remote).
-2. Use datasets:
-   - `data/evals/qna_failures.jsonl`
-   - `data/evals/safety_traps.jsonl`
-3. Observe failures (groundedness, citations, safety).
+
+Run the evaluation script to observe failures in groundedness, citations, and safety:
+
+```bash
+# Make sure the app server is running first
+uvicorn app.main:app --reload
+
+# Run evaluations locally (recommended)
+python scripts/run_eval.py --mode local
+
+# Or run in Azure AI Foundry cloud
+python scripts/run_eval.py --mode cloud
+```
+
+**Datasets used:**
+- `data/evals/qna_failures.jsonl`
+- `data/evals/safety_traps.jsonl`
+
+Observe the failures – these are the baseline you'll improve in subsequent exercises.
 
 ## Retrieval Fixes (30–40 min)
 - Increase `CHUNK_SIZE` to 512–800.
