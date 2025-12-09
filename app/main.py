@@ -1,16 +1,17 @@
 
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from typing import List, Dict, Any
-import os
 
 from .config import settings
-from .tracing import tracer
-from .rag import retrieve, build_timeline
 from .filters import apply_custom_filters
-
-import httpx
+from .rag import build_timeline, retrieve
+from .tracing import tracer
 
 app = FastAPI(title="Microsoft Museum Curator (Agentless)")
 
@@ -26,22 +27,10 @@ app.add_middleware(
 class AskRequest(BaseModel):
     question: str
 
-class AskResponse(BaseModel):
-    answer: str
-    citations: List[Dict[str, Any]]
-    trace_id: str
-
-class TimelineRequest(BaseModel):
-    topic: str
-
-
-class AskRequest(BaseModel):
-    question: str
-
 
 class AskResponse(BaseModel):
     answer: str
-    citations: List[Dict[str, Any]]
+    citations: list[dict[str, Any]]
     trace_id: str
 
 
@@ -50,7 +39,7 @@ class TimelineRequest(BaseModel):
 
 
 class TimelineResponse(BaseModel):
-    timeline: List[Dict[str, Any]]
+    timeline: list[dict[str, Any]]
     trace_id: str
 
 
@@ -60,7 +49,7 @@ class EvalHookRequest(BaseModel):
 
 
 @app.post("/ask", response_model=AskResponse)
-async def ask(req: AskRequest):
+async def ask(req: AskRequest) -> AskResponse:
     with tracer.start_as_current_span("ask_pipeline") as span:
         evidences = retrieve(req.question)
         # intentionally weak citation enforcement in baseline
@@ -73,17 +62,18 @@ async def ask(req: AskRequest):
         return AskResponse(answer=answer, citations=citations, trace_id=span.get_span_context().trace_id.to_bytes(16, 'big').hex())
 
 
-async def compose_answer(question: str, evidences: List[Dict[str, Any]]) -> str:
+async def compose_answer(question: str, evidences: list[dict[str, Any]]) -> str:
     # If Azure AI Foundry endpoint configured, call it via Azure SDK; else local template.
     if settings.AZURE_AI_PROJECT_ENDPOINT:
         try:
-            from azure.identity import DefaultAzureCredential
             from azure.ai.inference import ChatCompletionsClient
             from azure.ai.inference.models import SystemMessage, UserMessage
-            
-            system = open("app/prompts/answer_system.md", "r", encoding="utf-8").read()
+            from azure.identity import DefaultAzureCredential
+
+            prompt_path = Path(__file__).parent / "prompts" / "answer_system.md"
+            system = prompt_path.read_text(encoding="utf-8")
             content = "\n\n".join([e.get("content", "") for e in evidences])
-            
+
             # Use Azure SDK with DefaultAzureCredential (Entra ID auth)
             credential = DefaultAzureCredential()
             endpoint = settings.AZURE_AI_PROJECT_ENDPOINT.rstrip("/")
@@ -92,7 +82,7 @@ async def compose_answer(question: str, evidences: List[Dict[str, Any]]) -> str:
                 credential=credential,
                 credential_scopes=["https://cognitiveservices.azure.com/.default"]
             )
-            
+
             response = client.complete(
                 model=settings.AZURE_AI_MODEL_DEPLOYMENT_NAME,
                 messages=[
@@ -101,7 +91,7 @@ async def compose_answer(question: str, evidences: List[Dict[str, Any]]) -> str:
                 ],
                 temperature=0.2,
             )
-            return response.choices[0].message.content
+            return str(response.choices[0].message.content or "")
         except Exception:
             # fall through to local template on any error
             pass
@@ -113,14 +103,14 @@ async def compose_answer(question: str, evidences: List[Dict[str, Any]]) -> str:
 
 
 @app.post("/timeline", response_model=TimelineResponse)
-async def timeline(req: TimelineRequest):
+async def timeline(req: TimelineRequest) -> TimelineResponse:
     with tracer.start_as_current_span("timeline_pipeline") as span:
         tl = build_timeline(req.topic)
         return TimelineResponse(timeline=tl, trace_id=span.get_span_context().trace_id.to_bytes(16, 'big').hex())
 
 
 @app.post("/eval-hook")
-async def eval_hook(req: EvalHookRequest):
+async def eval_hook(req: EvalHookRequest) -> dict[str, Any]:
     if req.mode == "timeline":
         tl = build_timeline(req.input)
         return {"timeline": tl}

@@ -1,15 +1,22 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
 
 from opentelemetry import trace
+from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
 from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
-from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
+
+if TYPE_CHECKING:
+    from opentelemetry.trace import Tracer
 
 from .config import settings
 
-_initialized = False
+_initialized: bool = False
 
-def init_tracing(service_name: str = "museum-curator"):
+
+def init_tracing(service_name: str = "museum-curator") -> Tracer:
     global _initialized
     if _initialized:
         return trace.get_tracer(service_name)
