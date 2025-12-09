@@ -47,15 +47,9 @@ cp .env.example .env
 uv run uvicorn app.main:app --reload
 ```
 
-Open: http://localhost:8000/docs
+Open **http://localhost:8000** for the UI, or **http://localhost:8000/docs** for the Swagger API docs.
 
-```bash
-cd web
-python -m http.server 5173
-```
-
-Open: http://localhost:5173
-Make sure the "Backend URL" in the footer points to http://localhost:8000
+The UI is served directly from FastAPI—no separate frontend server needed!
 
 
 ## Environment Variables

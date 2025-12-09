@@ -5,7 +5,8 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from .config import settings
@@ -15,14 +16,15 @@ from .tracing import tracer
 
 app = FastAPI(title="Microsoft Museum Curator (Agentless)")
 
-# Enable CORS for workshop UI served from a different origin
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # restrict in production
-    allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# Serve static files (CSS, JS) from web directory
+WEB_DIR = Path(__file__).parent.parent / "web"
+app.mount("/static", StaticFiles(directory=WEB_DIR), name="static")
+
+
+@app.get("/")
+async def serve_ui():
+    """Serve the main UI - no CORS needed since everything is same-origin."""
+    return FileResponse(WEB_DIR / "index.html")
 
 class AskRequest(BaseModel):
     question: str

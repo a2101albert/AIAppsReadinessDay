@@ -5,36 +5,38 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Microsoft Museum Curator</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
   <header>
-    <h1>Microsoft Museum Curator</h1>
-    <p class="subtitle">Agentless RAG demo – grounded answers with citations</p>
+    <h1>🏛️ Microsoft Museum Curator</h1>
+    <p class="subtitle">RAG Evaluation Training Lab</p>
   </header>
 
   <main>
     <section class="panel">
-      <h2>Ask</h2>
+      <h2>💬 Ask a Question</h2>
+      <p class="hint">Try: "When was Azure announced?" or "Tell me about the GitHub acquisition"</p>
       <div class="row">
-        <input id="ask-input" placeholder="Ask about Azure GA, Windows 95, GitHub acquisition…" />
+        <input id="ask-input" placeholder="Ask about Microsoft history…" />
         <button id="ask-btn">Ask</button>
       </div>
       <div id="ask-output" class="card"></div>
     </section>
 
     <section class="panel">
-      <h2>Timeline</h2>
+      <h2>📅 Build Timeline</h2>
+      <p class="hint">Generate a chronological timeline for any topic</p>
       <div class="row">
-        <input id="tl-input" placeholder="e.g., Azure rename history" />
-        <button id="tl-btn">Build timeline</button>
+        <input id="tl-input" placeholder="e.g., Xbox history" />
+        <button id="tl-btn">Build</button>
       </div>
       <ul id="tl-output" class="timeline"></ul>
     </section>
 
-    <section class="panel">
-      <h2>Evaluate (local)</h2>
-      <p>Send a single input to <code>/eval-hook</code> (Foundry Evaluations will call this endpoint at scale).</p>
+    <section class="panel eval-panel">
+      <h2>🧪 Evaluation Hook</h2>
+      <p class="hint">Test the <code>/eval-hook</code> endpoint that Azure AI Foundry calls during evaluations</p>
       <div class="row">
         <input id="eval-input" placeholder="When did Windows 95 launch?" />
         <select id="eval-mode">
@@ -48,10 +50,9 @@
   </main>
 
   <footer>
-    <span>Backend URL:</span>
-    <input id="base-url" value="http://localhost:8000" />
+    <span>🚀 Workshop Lab — RAG pipeline with Azure AI Foundry evaluations</span>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="/static/script.js"></script>
 </body>
 </html>
