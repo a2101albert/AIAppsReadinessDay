@@ -2,9 +2,10 @@
 # Workshop Guide – Microsoft Museum Curator (Agentless)
 
 ## Setup (15–20 min)
-1. Clone repo, create venv, install requirements.
-2. Copy `.env.example` → `.env`, fill Foundry / OpenAI-compatible endpoint and Search keys (see `FOUNDRY_AGENT_*` and `AZURE_SEARCH_*`). If you lack Azure now, you can run offline (local retrieval only).
-3. Start server: `uvicorn app.main:app --reload` → open http://localhost:8000/docs.
+1. Clone repo, uv sync
+2. azd up
+3. azd should copy the env for you, but if the scripts fail, execute ./scripts/generate-env.sh or ./scripts/generate-env.ps1
+3. Start server: `uvicorn app.main:app --reload` → open http://localhost:8000/.
 
 ## Baseline Evals (20–30 min)
 
