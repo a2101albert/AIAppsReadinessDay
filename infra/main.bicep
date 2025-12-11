@@ -288,7 +288,7 @@ output AZURE_AI_MODEL_DEPLOYMENT_NAME string = aiFoundry.outputs.modelDeployment
 output APPLICATIONINSIGHTS_CONNECTION_STRING string = monitoring.outputs.applicationInsightsConnectionString
 
 @description('The Azure OpenAI API version to use.')
-output AZURE_OPENAI_API_VERSION string = 'preview'
+output AZURE_OPENAI_API_VERSION string = '2024-12-01-preview'
 
 @description('The name of the Azure AI Search service.')
 output AZURE_SEARCH_SERVICE_NAME string = searchService.outputs.name

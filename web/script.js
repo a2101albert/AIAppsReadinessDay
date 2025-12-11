@@ -32,7 +32,28 @@ async function doAsk() {
     output.innerHTML = '';
     
     const answer = document.createElement('div');
-    answer.textContent = data.answer;
+    answer.className = 'markdown-content';
+    // Use marked to render markdown, fallback to innerHTML with basic processing
+    const markedLib = window.marked || (typeof marked !== 'undefined' ? marked : null);
+
+    if (markedLib && (typeof markedLib.parse === 'function' || typeof markedLib === 'function')) {
+      // Configure marked for safe rendering
+      if (typeof markedLib.setOptions === 'function') {
+        markedLib.setOptions({
+          breaks: true,  // Convert \n to <br>
+          gfm: true      // GitHub Flavored Markdown
+        });
+      }
+      const parser = typeof markedLib.parse === 'function' ? markedLib.parse : markedLib;
+      answer.innerHTML = parser(data.answer);
+    } else {
+      // Basic fallback: convert newlines to <br> and escape HTML
+      answer.innerHTML = data.answer
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\n/g, '<br>');
+    }
     output.appendChild(answer);
     
     if (data.citations?.length) {

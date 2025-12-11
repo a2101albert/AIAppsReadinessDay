@@ -92,5 +92,5 @@ try {
 }
 
 Write-Host ""
-Write-Host "🚀 Setup complete! Run 'uv run app' to start the Agent Framework DevUI" -ForegroundColor Green
+Write-Host "🚀 Setup complete! Run 'uv run uvicorn app.main:app --reload' to start the App" -ForegroundColor Green
 Write-Host ""

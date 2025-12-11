@@ -40,19 +40,7 @@
     "profiles": [
       {
         "name": "vector-profile-hnsw",
-        "algorithm": "hnsw-algorithm",
-        "vectorizer": "openai-vectorizer"
-      }
-    ],
-    "vectorizers": [
-      {
-        "name": "openai-vectorizer",
-        "kind": "azureOpenAI",
-        "azureOpenAIParameters": {
-          "resourceUri": "${AZURE_AI_ENDPOINT}",
-          "deploymentId": "${AZURE_EMBEDDING_DEPLOYMENT_NAME}",
-          "modelName": "text-embedding-ada-002"
-        }
+        "algorithm": "hnsw-algorithm"
       }
     ]
   }

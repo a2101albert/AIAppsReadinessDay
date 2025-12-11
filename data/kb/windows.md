@@ -29,8 +29,8 @@ shell](operating_system_shell "operating system shell"){.wikilink} for
 [MS-DOS](MS-DOS "MS-DOS"){.wikilink} in response to growing interest in
 [graphical user
 interfaces](graphical_user_interface "graphical user interface"){.wikilink}
-(GUIs).[^1] The name *Windows* is a reference to the [windowing
-system](windowing_system "windowing system"){.wikilink} in GUIs.[^2] The
+(GUIs) ([source](https://www.thoughtco.com/unusual-history-of-microsoft-windows-1992140)) The name *Windows* is a reference to the [windowing
+system](windowing_system "windowing system"){.wikilink} in GUIs ([source](https://gs.statcounter.com/os-market-share/desktop/worldwide/#monthly-202208-202306)) The
 1990 release of [Windows 3.0](Windows_3.0 "Windows 3.0"){.wikilink}
 catapulted its market success and led to the launch of various other
 product families, including the (now-defunct) [Windows
@@ -43,11 +43,11 @@ Windows is the [most
 popular](usage_share_of_operating_systems "most popular"){.wikilink}
 desktop operating system in the world, with a 72% [market
 share](market_share "market share"){.wikilink}
-`{{as of|2025|October|lc=y}}`{=mediawiki},[^3] and the second-most
+`{{as of|2025|October|lc=y}}`{=mediawiki}, and the second-most
 popular operating system overall, behind
-[Android](Android_(operating_system) "Android"){.wikilink}.[^4] As of
+[Android](Android_(operating_system) "Android"){.wikilink} ([source](https://www.computerworld.com/article/2490008/microsoft-gets-real--admits-its-device-share-is-just-14-.html)) As of
 August 2025, [Windows 11](Windows_11 "Windows 11"){.wikilink} is the
-most used desktop version of Windows, with a market share of 53%.[^5]
+most used desktop version of Windows, with a market share of 53% ([source](https://gs.statcounter.com/windows-version-market-share/desktop/worldwide/#monthly-202406-202507))
 
 ## Product line {#product_line}
 
@@ -98,7 +98,7 @@ kernel.
   Windows Embedded): For [IoT](IoT "IoT"){.wikilink} and
   [embedded](Embedded_system "embedded"){.wikilink} computers. The
   latest version is [Windows 11 IoT
-  Enterprise](Windows_IoT#Enterprise "Windows 11 IoT Enterprise"){.wikilink}.[^6]
+  Enterprise](Windows_IoT#Enterprise "Windows 11 IoT Enterprise"){.wikilink} ([source](http://www.microsoft.com/windowsembedded/en-us/products-solutions-overview.aspx))
   Like Windows Server, the main competitor of this family is Linux. (cf.
   `{{section link|Usage share of operating systems|Market share by category}}`{=mediawiki})
 
@@ -172,11 +172,11 @@ a program called \"Interface Manager\". The name \"Windows\" comes from
 the fact that the system was one of the first to use graphical boxes to
 represent programs; in the industry, at the time, these were called
 \"windows\" and the underlying software was called \"windowing
-software.\"[^7] It was announced in November 1983 (after the [Apple
+software.\" ([source](https://www.howtogeek.com/781573/why-is-windows-called-windows/)) It was announced in November 1983 (after the [Apple
 Lisa](Apple_Lisa "Apple Lisa"){.wikilink}, but before the
 [Macintosh](Macintosh_128K "Macintosh"){.wikilink}) under the name
 \"Windows\", but [Windows 1.0](Windows_1.0 "Windows 1.0"){.wikilink} was
-not released until November 1985.[^8] Windows 1.0 was to compete with
+not released until November 1985 ([source](http://windows.microsoft.com/en-in/windows/history#T1=era0)) Windows 1.0 was to compete with
 [Apple](Apple_Inc. "Apple"){.wikilink}\'s operating system, but achieved
 little popularity. Windows 1.0 is not a complete operating system;
 rather, it extends [MS-DOS](MS-DOS "MS-DOS"){.wikilink}. The shell of
@@ -195,16 +195,16 @@ overlapping windows. Instead, all windows are
 [tiled](tiling_window_manager "tiled"){.wikilink}. Only modal dialog
 boxes may appear over other windows. Microsoft sold as included Windows
 Development libraries with the C development environment, which included
-numerous windows samples.[^9]
+numerous windows samples.
 
 [Windows 2.0](Windows_2.0 "Windows 2.0"){.wikilink} was released in
 December 1987, and was more popular than its predecessor. It features
-several improvements to the user interface and memory management.[^10]
+several improvements to the user interface and memory management ([source](http://www.techrepublic.com/article/a-legacy-of-windows-part-1-windows-1-2-3/))
 Windows 2.03 changed the OS from tiled windows to overlapping windows.
 The result of this change led to [Apple Computer filing a suit against
 Microsoft](Apple_Computer,_Inc._v._Microsoft_Corp. "Apple Computer filing a suit against Microsoft"){.wikilink}
 alleging infringement on Apple\'s copyrights (eventually settled in
-court in Microsoft\'s favor in 1993).[^11][^12] Windows 2.0 also
+court in Microsoft\'s favor in 1993) ([source](http://lowendmac.com/orchard/06/apple-vs-microsoft.html)) ([source](http://home.earthlink.net/~mjohnsen/Technology/Lawsuits/appvsms.html)) Windows 2.0 also
 introduced more sophisticated [keyboard
 shortcuts](keyboard_shortcut "keyboard shortcut"){.wikilink} and could
 make use of [expanded
@@ -224,7 +224,7 @@ spite of its name, runs on both [Intel
 8086](Intel_8086 "Intel 8086"){.wikilink} and [Intel
 80286](Intel_80286 "Intel 80286"){.wikilink} processors. It runs in
 [real mode](real_mode "real mode"){.wikilink} but can make use of the
-[high memory area](high_memory_area "high memory area"){.wikilink}.[^13]
+[high memory area](high_memory_area "high memory area"){.wikilink} ([source](https://books.google.com/books?id=4z4EAAAAMBAJ&pg=PA1))
 
 In addition to full Windows packages, there were runtime-only versions
 that shipped with early Windows software from third parties and made it
@@ -233,7 +233,7 @@ Windows feature set.
 
 The early versions of Windows are often thought of as graphical shells,
 mostly because they ran on top of MS-DOS and used it for [file
-system](file_system "file system"){.wikilink} services.[^14] However,
+system](file_system "file system"){.wikilink} services ([source](http://news.soft32.com/windows-evolution_1629.html)) However,
 even the earliest Windows versions already assumed many typical
 operating system functions; notably, having their own [executable file
 format](executable_file_format "executable file format"){.wikilink} and
@@ -274,7 +274,7 @@ interface. Microsoft rewrote critical operations from
 [C](C_(programming_language) "C"){.wikilink} into
 [assembly](Assembly_language "assembly"){.wikilink}. Windows 3.0 was the
 first version of Windows to achieve broad commercial success, selling
-2 million copies in the first six months.[^15][^16] ![Versions before
+2 million copies in the first six months ([source](http://www.islandnet.com/~kpolsson/compsoft/soft1991.htm)) ([source](http://www.thocp.net/companies/microsoft/microsoft_company.htm)) ![Versions before
 Windows 95 had to be installed from [floppy
 disks](floppy_disk "floppy disk"){.wikilink} by end users (or in
 professional environments with a network installation); here Windows for
@@ -286,12 +286,12 @@ on March 1, 1992, featured a facelift. In October 1992, Windows for
 Workgroups, a special version with integrated [peer-to-peer
 networking](peer-to-peer_networking "peer-to-peer networking"){.wikilink}
 features, was released. It was sold along with Windows 3.1. Support for
-Windows 3.1 ended on December 31, 2001.[^17]
+Windows 3.1 ended on December 31, 2001 ([source](http://support.microsoft.com/lifecycle/?LN=en-us&p1=3078&x=10&y=11))
 
 Windows 3.2, released in 1994, is an updated version of the Chinese
-version of Windows 3.1.[^18] The update was limited to this language
+version of Windows 3.1 ([source](http://support.microsoft.com/kb/129451)) The update was limited to this language
 version, as it fixed only issues related to the complex writing system
-of the Chinese language.[^19] Windows 3.2 was generally sold by computer
+of the Chinese language ([source](http://support.microsoft.com/default.aspx?scid=kb;en-us;129451)) Windows 3.2 was generally sold by computer
 manufacturers with a ten-disk version of
 [MS-DOS](MS-DOS "MS-DOS"){.wikilink} that also had [Simplified Chinese
 characters](Simplified_Chinese_characters "Simplified Chinese characters"){.wikilink}
@@ -324,15 +324,15 @@ Explorer](Windows_Explorer "Windows Explorer"){.wikilink}
 commercial success for Microsoft; Ina Fried of
 [CNET](CNET "CNET"){.wikilink} remarked that \"by the time Windows 95
 was finally ushered off the market in 2001, it had become a fixture on
-computer desktops around the world.\"[^20] Microsoft published four OEM
+computer desktops around the world.\" ([source](http://www.cnn.com/2010/TECH/web/08/25/cnet.microsoft.windows/index.html)) Microsoft published four OEM
 Service Releases (OSR) of Windows 95, each of which was roughly
 equivalent to a [service pack](service_pack "service pack"){.wikilink}.
 The first OSR of Windows 95 was also the first version of Windows to be
 bundled with Microsoft\'s [web
 browser](web_browser "web browser"){.wikilink}, [Internet
-Explorer](Internet_Explorer "Internet Explorer"){.wikilink}.[^21]
+Explorer](Internet_Explorer "Internet Explorer"){.wikilink} ([source](https://news.microsoft.com/1996/04/30/microsoft-internet-explorer-web-browser-available-on-all-major-platforms-offers-broadest-international-support/))
 Mainstream support for Windows 95 ended on December 31, 2000, and
-extended support for Windows 95 ended on December 31, 2001.[^22]
+extended support for Windows 95 ended on December 31, 2001 ([source](http://support.microsoft.com/lifecycle/?p1=7864))
 
 Windows 95 was followed up with the release of [Windows
 98](Windows_98 "Windows 98"){.wikilink} on June 25, 1998, which
@@ -358,7 +358,7 @@ an updated version of Windows 98. Windows 98 SE added [Internet Explorer
 Player](Windows_Media_Player "Windows Media Player"){.wikilink} 6.2
 amongst other upgrades. Mainstream support for Windows 98 ended on June
 30, 2002, and extended support for Windows 98 ended on July 11,
-2006.[^23]
+2006 ([source](http://support.microsoft.com/lifecycle/?p1=6513))
 
 On September 14, 2000, Microsoft released [Windows
 Me](Windows_Me "Windows Me"){.wikilink} (Millennium Edition), the last
@@ -367,7 +367,7 @@ enhancements from its Windows NT-based counterpart [Windows
 2000](Windows_2000 "Windows 2000"){.wikilink}, had faster boot times
 than previous versions (which however, required the removal of the
 ability to access a [real mode](real_mode "real mode"){.wikilink} DOS
-environment, removing compatibility with some older programs),[^24]
+environment, removing compatibility with some older programs), ([source](http://www.microsoft.com/whdc/archive/fast-boot.mspx))
 expanded [multimedia](multimedia "multimedia"){.wikilink} functionality
 (including Windows Media Player 7, [Windows Movie
 Maker](Windows_Movie_Maker "Windows Movie Maker"){.wikilink}, and the
@@ -378,12 +378,12 @@ additional system utilities such as [System File
 Protection](System_File_Protection "System File Protection"){.wikilink}
 and [System Restore](System_Restore "System Restore"){.wikilink}, and
 updated [home networking](home_network "home network"){.wikilink}
-tools.[^25] However, Windows Me was faced with criticism for its speed
+tools ([source](http://www.pcworld.com/article/17791/article.html)) However, Windows Me was faced with criticism for its speed
 and instability, along with hardware compatibility issues and its
 removal of real mode DOS support. *[PC
 World](PC_World "PC World"){.wikilink}* considered Windows Me to be one
 of the worst operating systems Microsoft had ever released, and the
-fourth worst tech product of all time.[^26]
+fourth worst tech product of all time ([source](https://www.pcworld.com/article/535838/worst_products_ever.html))
 
 ### Windows NT {#windows_nt}
 
@@ -426,7 +426,7 @@ also supported the capabilities of the existing NT
 approval by Microsoft\'s staff, development continued on what was now
 Windows NT, the first 32-bit version of Windows. However, IBM objected
 to the changes, and ultimately continued OS/2 development on its
-own.[^27][^28]
+own ([source](https://archive.org/details/insidewindowsnt00cust)) ([source](http://www.winsupersite.com/reviews/winserver2k3_gold1.asp))
 
 Windows NT was the first Windows operating system based on a [hybrid
 kernel](hybrid_kernel "hybrid kernel"){.wikilink}. The hybrid kernel was
@@ -457,7 +457,7 @@ which included additional improvements and support for the
 17, 2000, Microsoft released [Windows
 2000](Windows_2000 "Windows 2000"){.wikilink}, a successor to NT 4.0.
 The Windows NT name was dropped at this point in order to put a greater
-focus on the Windows brand.[^29]
+focus on the Windows brand.
 
 ##### Windows XP {#windows_xp}
 
@@ -489,7 +489,7 @@ to help provide [backwards
 compatibility](backwards_compatibility "backwards compatibility"){.wikilink}
 with software designed for previous versions of Windows, and [Remote
 Assistance](Windows_Remote_Assistance "Remote Assistance"){.wikilink}
-functionality.[^30][^31]
+functionality ([source](http://reviews.cnet.com/windows/microsoft-windows-xp-home/4505-3672_7-6534881.html)) ([source](https://www.serverwatch.com/guides/windows-xp-program-compatibility-wizard/))
 
 At retail, Windows XP was marketed in two main
 [editions](Stock_keeping_unit "editions"){.wikilink}: the \"Home\"
@@ -509,15 +509,15 @@ meeting its
 [specifications](Microsoft_Tablet_PC "specifications"){.wikilink} for a
 [tablet computer](tablet_computer "tablet computer"){.wikilink}, with
 support for [stylus](stylus "stylus"){.wikilink} pen input and
-additional pen-enabled applications).[^32][^33][^34] Mainstream support
+additional pen-enabled applications) ([source](http://review.zdnet.com/4520-6033_16-4206552.html)) ([source](http://review.zdnet.com/4520-6033_16-4206367.html)) ([source](http://www.winsupersite.com/article/showcase/a-look-at-freestyle-and-mira.aspx)) Mainstream support
 for Windows XP ended on April 14, 2009. Extended support ended on April
-8, 2014.[^35]
+8, 2014 ([source](http://support.microsoft.com/lifecycle/?p1=3223))
 
 After Windows 2000, Microsoft also changed its release schedules for
 server operating systems; the server counterpart of Windows XP, [Windows
 Server 2003](Windows_Server_2003 "Windows Server 2003"){.wikilink}, was
-released in April 2003.[^36] It was followed in March 2006, by Windows
-Server 2003 R2.[^37]
+released in April 2003 ([source](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2003-r2)) It was followed in March 2006, by Windows
+Server 2003 R2.
 
 ##### Windows Vista {#windows_vista}
 
@@ -556,16 +556,16 @@ later on October 22, 2009. Unlike its predecessor, Windows Vista, which
 introduced a large number of new features, Windows 7 was intended to be
 a more focused, incremental upgrade to the Windows line, with the goal
 of being compatible with applications and hardware with which Windows
-Vista was already compatible.[^38] Windows 7 has
+Vista was already compatible ([source](https://blogs.windows.com/windowsexperience/2008/10/28/windows-7-unveiled-today-at-pdc-2008/)) Windows 7 has
 [multi-touch](multi-touch "multi-touch"){.wikilink} support, a
 redesigned [Windows shell](Windows_shell "Windows shell"){.wikilink}
 with an updated [taskbar](taskbar "taskbar"){.wikilink} with revealable
 [jump
 lists](Features_new_to_Windows_7#Jump_lists "jump lists"){.wikilink}
 that contain shortcuts to files frequently used with specific
-applications and shortcuts to tasks within the application,[^39] a home
+applications and shortcuts to tasks within the application, ([source](https://docs.microsoft.com/en-us/archive/msdn-magazine/2009/brownfield/windows-7-taskbar-apis)) a home
 networking system called
-[HomeGroup](Features_new_to_Windows_7#HomeGroup "HomeGroup"){.wikilink},[^40]
+[HomeGroup](Features_new_to_Windows_7#HomeGroup "HomeGroup"){.wikilink}, ([source](https://blogs.windows.com/windowsexperience/2008/10/28/how-libraries-homegroup-work-together-in-windows-7/))
 and performance improvements.
 
 ##### Windows 8 and 8.1 {#windows_8_and_8.1}
@@ -589,7 +589,7 @@ large tiles that are more convenient for touch interactions and allow
 for the display of continually updated information, and a new class of
 [apps](application_software "apps"){.wikilink} which are designed
 primarily for use on touch-based devices. The new Windows version
-required a minimum resolution of 1024×768 pixels,[^41] effectively
+required a minimum resolution of 1024×768 pixels, ([source](https://www.zdnet.com/article/new-windows-8-hardware-specs-hint-at-7-inch-tablets-and-a-microsoft-reader/)) effectively
 making it unfit for [netbooks](netbook "netbook"){.wikilink} with
 800×600-pixel screens.
 
@@ -605,9 +605,9 @@ RT](Windows_RT "Windows RT"){.wikilink} for use on devices that utilize
 the [ARM
 architecture](ARM_architecture_family "ARM architecture"){.wikilink},
 and a new keyboard shortcut for
-[screenshots](screenshot "screenshot"){.wikilink}.[^42][^43][^44][^45][^46][^47][^48]
+[screenshots](screenshot "screenshot"){.wikilink} ([source](https://www.lifewire.com/take-screenshot-windows-7-8-10-4049964)) ([source](https://www.pcworld.com/article/460667/windows_8_install_and_test_drive_welcome_to_microsofts_brave_new_world.html)) ([source](http://articles.businessinsider.com/2012-02-09/tech/31040510_1_steven-sinofsky-pcs-microsoft-first)) ([source](http://windowsteamblog.com/windows/b/bloggingwindows/archive/2012/04/16/announcing-the-windows-8-editions.aspx)) ([source](http://blogs.msdn.com/b/b8/archive/2012/02/09/building-windows-for-the-arm-processor-architecture.aspx)) ([source](https://www.theverge.com/2012/5/17/3026590/microsoft-windows-8-developers-windows-store-sandboxing)) ([source](http://forwardthinking.pcmag.com/show-reports/287736-build-more-details-on-building-windows-8-metro-apps))
 An update to Windows 8, called [Windows
-8.1](Windows_8.1 "Windows 8.1"){.wikilink},[^49] was released on October
+8.1](Windows_8.1 "Windows 8.1"){.wikilink}, ([source](http://blogs.windows.com/windows/b/bloggingwindows/archive/2013/10/17/windows-8-1-now-available.aspx)) was released on October
 17, 2013, and includes features such as new live tile sizes, deeper
 [OneDrive](OneDrive "OneDrive"){.wikilink} integration, and many other
 revisions. [Windows 8](Windows_8 "Windows 8"){.wikilink} and [Windows
@@ -638,20 +638,20 @@ from the Get Windows 10 Application (for [Windows
 7](Windows_7 "Windows 7"){.wikilink}, [Windows
 8.1](Windows_8.1 "Windows 8.1"){.wikilink}) or [Windows
 Update](Windows_Update "Windows Update"){.wikilink} ([Windows
-7](Windows_7 "Windows 7"){.wikilink}).[^50]
+7](Windows_7 "Windows 7"){.wikilink}) ([source](http://blogs.windows.com/bloggingwindows/2014/09/30/announcing-windows-10/))
 
 In February 2017, Microsoft announced the migration of its Windows
 source code repository from [Perforce](Perforce "Perforce"){.wikilink}
 to [Git](Git "Git"){.wikilink}. This migration involved 3.5 million
-separate files in a 300-gigabyte repository.[^51] By May 2017, 90
+separate files in a 300-gigabyte repository ([source](https://arstechnica.com/information-technology/2017/05/90-of-windows-devs-now-using-git-creating-1760-windows-builds-per-day/)) By May 2017, 90
 percent of its engineering team was using Git, in about 8500 commits and
-1760 Windows builds per day.[^52]
+1760 Windows builds per day.
 
 In June 2021, shortly before Microsoft\'s announcement of Windows 11,
 Microsoft updated their lifecycle policy pages for Windows 10, revealing
 that support for their last release of Windows 10 will end on October
-14, 2025.[^53][^54] On April 27, 2023, Microsoft announced that version
-22H2 would be the last of Windows 10.[^55][^56] ![Windows logo
+14, 2025 ([source](https://docs.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro)) ([source](https://docs.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-and-education)) On April 27, 2023, Microsoft announced that version
+22H2 would be the last of Windows 10 ([source](https://techcommunity.microsoft.com/t5/windows-it-pro-blog/windows-client-roadmap-update/ba-p/3805227)) ([source](https://www.windowscentral.com/software-apps/windows-10/windows-10-is-finished-microsoft-confirms-version-22h2-is-the-last)) ![Windows logo
 (2021--present)](Windows_logo_and_wordmark_-_2021.svg "Windows logo (2021–present)")
 
 ##### Windows 11 {#windows_11}
@@ -662,9 +662,9 @@ that support for their last release of Windows 10 will end on October
 On June 24, 2021, [Windows 11](Windows_11 "Windows 11"){.wikilink} was
 announced as the successor to Windows 10 during a livestream. The new
 operating system was designed to be more user-friendly and
-understandable. It was released on October 5, 2021.[^57][^58]
+understandable. It was released on October 5, 2021 ([source](https://www.thespectrum.com/story/news/local/mesquite/2021/09/13/pc-periodicals-windows-11-release-date-october-5/8316090002/)) ([source](https://www.theverge.com/2021/6/24/22546791/microsoft-windows-11-announcement-features-updates))
 `{{As of|2022|05|post=,}}`{=mediawiki} Windows 11 is a free upgrade to
-Windows 10 users who meet the system requirements.[^59]
+Windows 10 users who meet the system requirements ([source](https://www.microsoft.com/en-us/windows/windows-11-specifications))
 
 #### Windows 365 {#windows_365}
 
@@ -680,7 +680,7 @@ the following month. The new service will allow for [cross-platform
 usage](Cross-platform_software "cross-platform usage"){.wikilink},
 aiming to make the operating system available for both Apple and Android
 users. It is a separate service and offers several variations including
-Windows 365 Frontline, Windows 365 Boot, and the Windows 365 app.[^60]
+Windows 365 Frontline, Windows 365 Boot, and the Windows 365 app ([source](https://www.theverge.com/2023/4/6/23672363/microsoft-windows-365-frontline-lg-tv-integration-features))
 The [subscription
 service](subscription_service "subscription service"){.wikilink} will be
 accessible through any [operating
@@ -694,10 +694,10 @@ work](remote_work "remote work"){.wikilink} environment, in which
 service will be accessible through web browsers, Microsoft will be able
 to bypass the need to publish the service through [Google
 Play](Google_Play "Google Play"){.wikilink} or the [Apple App
-Store](App_Store_(Apple) "Apple App Store"){.wikilink}.[^61][^62][^63][^64][^65]
+Store](App_Store_(Apple) "Apple App Store"){.wikilink} ([source](https://www.zdnet.com/article/microsoft-brings-windows-to-the-cloud-with-windows-365-and-cloud-pc/)) ([source](https://www.wsj.com/articles/microsoft-aims-to-put-windows-in-hands-of-apple-android-users-through-hybrid-work-11626274801)) ([source](https://www.wsj.com/articles/apples-fight-for-control-over-apps-moves-to-congress-and-eu-11624440601)) ([source](https://www.engadget.com/windows-365-cloud-virtual-pc-150022333.html))
 
 Microsoft announced Windows 365 availability to business and enterprise
-customers on August 2, 2021.[^66]
+customers on August 2, 2021 ([source](https://www.neowin.net/news/microsoft-announces-the-general-availability-of-windows-365/))
 
 #### Multilingual support {#multilingual_support}
 
@@ -774,7 +774,7 @@ treated them as 32-bit). Windows 2000 dropped support for all platforms,
 except the third generation x86 (known as
 [IA-32](IA-32 "IA-32"){.wikilink}) or newer in 32-bit mode. The client
 line of the Windows NT family still ran on IA-32 up to [Windows
-10](Windows_10 "Windows 10"){.wikilink}[^67] (the server line of the
+10](Windows_10 "Windows 10"){.wikilink} ([source](https://www.zdnet.com/article/windows-10-on-arm-what-you-need-to-know-before-you-buy-a-surface-pro-x/)) (the server line of the
 Windows NT family still ran on IA-32 up to [Windows Server
 2008](Windows_Server_2008 "Windows Server 2008"){.wikilink}).
 
@@ -808,7 +808,7 @@ and while ARM is still used for Windows smartphones with Windows 10,
 tablets with Windows RT will not be updated. Starting from [Windows 10
 Fall Creators
 Update](Windows_10_Fall_Creators_Update "Windows 10 Fall Creators Update"){.wikilink}
-(version 1709) and later includes support for ARM-based PCs.[^68]
+(version 1709) and later includes support for ARM-based PCs.
 
 ### Windows CE {#windows_ce}
 
@@ -849,24 +849,24 @@ modular editions of Windows based on Windows NT kernel.
 {{Main|Xbox system software}}
 ```
 Xbox OS is an unofficial name given to the version of Windows that runs
-on [Xbox](Xbox "Xbox"){.wikilink} consoles.[^69] From [Xbox
+on [Xbox](Xbox "Xbox"){.wikilink} consoles ([source](http://www.anandtech.com/show/7528/the-xbox-one-mini-review-hardware-analysis)) From [Xbox
 One](Xbox_One "Xbox One"){.wikilink} onwards it is an implementation
 with an emphasis on virtualization (using
 [Hyper-V](Hyper-V "Hyper-V"){.wikilink}) as it is three operating
 systems running at once, consisting of the core [operating
 system](operating_system "operating system"){.wikilink}, a second
 implemented for games and a more Windows-like environment for
-applications.[^70] Microsoft updates Xbox One\'s OS every month, and
+applications ([source](http://www.extremetech.com/gaming/156467-xbox-one-hardware-and-software-specs-detailed-and-analyzed)) Microsoft updates Xbox One\'s OS every month, and
 these updates can be downloaded from the Xbox Live service to the Xbox
 and subsequently installed, or by using offline recovery images
-downloaded via a PC.[^71] It was originally based on NT 6.2 (Windows 8)
+downloaded via a PC ([source](http://support.xbox.com/xbox-one/system/offline-system-update-diagnostic-tool)) It was originally based on NT 6.2 (Windows 8)
 kernel, and the latest version runs on an NT 10.0 base. This system is
-sometimes referred to as \"Windows 10 on Xbox One\".[^72][^73] Xbox One
+sometimes referred to as \"Windows 10 on Xbox One\" ([source](http://www.gamespot.com/articles/xbox-one-is-literally-a-windows-device/1100-6430425/)) ([source](http://www.gamespot.com/articles/new-xbox-one-update-will-make-some-functionality-5/1100-6430524/)) Xbox One
 and [Xbox Series](Xbox_Series_X_and_Series_S "Xbox Series"){.wikilink}
 operating systems also allow limited (due to licensing restrictions and
 testing resources) backward compatibility with previous generation
-hardware,[^74] and the Xbox 360\'s system is backwards compatible with
-the original Xbox.[^75]
+hardware, ([source](https://www.theverge.com/2015/6/15/8786501/microsoft-xbox-one-dashboard-update-features)) and the Xbox 360\'s system is backwards compatible with
+the original Xbox ([source](http://xbox.about.com/od/xbox360faqs/f/x360bcfaq.htm))
 
 ## Version control system {#version_control_system}
 
@@ -874,13 +874,13 @@ Up to and including every version before [Windows
 2000](Windows_2000 "Windows 2000"){.wikilink}, Microsoft used an
 in-house version control system named Source Library Manager (SLM).
 Shortly after Windows 2000 was released, Microsoft switched to a fork of
-Perforce named Source Depot.[^76] This system was used up until 2017
+Perforce named Source Depot ([source](https://devblogs.microsoft.com/oldnewthing/20180122-00/?p=97855)) This system was used up until 2017
 once the system could not keep up with the size of
 Windows.`{{Citation needed|date=September 2023}}`{=mediawiki} Microsoft
 had begun to integrate Git into [Team Foundation
 Server](Team_Foundation_Server "Team Foundation Server"){.wikilink} in
-2013,[^77] but Windows (and Office) continued to rely on Source
-Depot.[^78] The Windows code was divided among 65 different repositories
+2013, ([source](https://devblogs.microsoft.com/devops/visual-studio-2013-preview-git-version-control-and-team-foundation-build/)) but Windows (and Office) continued to rely on Source
+Depot ([source](https://devblogs.microsoft.com/bharry/scaling-git-and-some-back-story/)) The Windows code was divided among 65 different repositories
 with a kind of virtualization layer to produce unified view of all of
 the code.`{{Citation needed|date=September 2023}}`{=mediawiki}
 
@@ -888,17 +888,17 @@ In 2017 Microsoft announced that it would start using
 [Git](Git "Git"){.wikilink}, an open source version control system
 created by [Linus Torvalds](Linus_Torvalds "Linus Torvalds"){.wikilink},
 and in May 2017 they reported that the migration into a new Git
-repository was complete.[^79][^80][^81]
+repository was complete ([source](https://devblogs.microsoft.com/bharry/the-largest-git-repo-on-the-planet/))
 
 ### VFSForGit
 
 Each Git repository contains a complete history of all the files, which
-tends to be very large for Windows.[^82] Microsoft has been working on a
+tends to be very large for Windows. Microsoft has been working on a
 new project called the [Virtual File System for
 Git](Virtual_File_System_for_Git "Virtual File System for Git"){.wikilink}
-(VFSForGit) to address these challenges.[^83]
+(VFSForGit) to address these challenges ([source](https://arstechnica.com/information-technology/2017/02/microsoft-hosts-the-windows-source-in-a-monstrous-300gb-git-repository/))
 
-In 2021 the VFS for Git was superseded by **Scalar**.[^84]
+In 2021 the VFS for Git was superseded by **Scalar** ([source](https://github.com/microsoft/VFSForGit/blob/3790eb06e14d88d71af11958414b59fd3cb2e65d/docs/faq.md#why-are-you-abandoning-vfs-for-git))
 
 ## Timeline of releases {#timeline_of_releases}
 
@@ -906,7 +906,7 @@ In 2021 the VFS for Git was superseded by **Scalar**.[^84]
 {{mw-datatable}}
 ```
 +-----------------------------------------------------------------------------------------------------------+------------+-----------------------------------------+------------------------------------------------------------------+--------------------------------------------------------+-----------------------------------------------------------------------+
-| Product name                                                                                              | Latest     | Release date                            | Codename                                                         | Support until[^85]                                     | Latest version of                                                     |
+| Product name                                                                                              | Latest     | Release date                            | Codename                                                         | Support until ([source](http://support.microsoft.com/lifecycle/))                                     | Latest version of                                                     |
 |                                                                                                           | version    |                                         |                                                                  |                                                        |                                                                       |
 +===========================================================================================================+============+=========================================+==================================================================+==========================================+=============+=============================================+============+============+
 | Mainstream                                                                                                | Extended   | [IE](Internet_Explorer "IE"){.wikilink} | [DirectX](DirectX "DirectX"){.wikilink}                          | [Edge](Microsoft_Edge "Edge"){.wikilink} |             |                                             |            |            |
@@ -1012,7 +1012,7 @@ In 2021 the VFS for Git was superseded by **Scalar**.[^84]
 | {{version|o|[[Windows Server 2008]]|show=|sortKey=NT 6.01}}                                               | 6.0.6003   |                                         |                                                                  |                                          | 2020        |                                             |            |            |
 | ```                                                                                                       |            |                                         |                                                                  |                                          |             |                                             |            |            |
 +-----------------------------------------------------------------------------------------------------------+------------+-----------------------------------------+------------------------------------------------------------------+                                          |             +---------------------------------------------+            +------------+
-| ```{=mediawiki}                                                                                           | NT         | October 22, 2009                        | Windows 7[^86]                                                   |                                          |             | [11](Internet_Explorer_11 "11"){.wikilink}  |            | 109        |
+| ```{=mediawiki}                                                                                           | NT         | October 22, 2009                        | Windows 7 ([source](https://devblogs.microsoft.com/oldnewthing/20190722-00/?p=102724))                                                   |                                          |             | [11](Internet_Explorer_11 "11"){.wikilink}  |            | 109        |
 | {{version|o|[[Windows 7]]|show=|sortKey=NT 6.1}}                                                          | 6.1.7601   |                                         |                                                                  |                                          |             |                                             |            |            |
 | ```                                                                                                       |            |                                         |                                                                  |                                          |             |                                             |            |            |
 +-----------------------------------------------------------------------------------------------------------+            |                                         +------------------------------------------------------------------+                                          |             |                                             |            |            |
@@ -1040,7 +1040,7 @@ In 2021 the VFS for Git was superseded by **Scalar**.[^84]
 | {{version|o|[[Windows Server 2012 R2]]|show=|sortKey=NT 6.32}}                                            |            |                                         |                                                                  |                                          | 2023        |                                             |            |            |
 | ```                                                                                                       |            |                                         |                                                                  |                                          |             |                                             |            |            |
 +-----------------------------------------------------------------------------------------------------------+------------+-----------------------------------------+------------------------------------------------------------------+------------------------------------------+-------------+                                             +------------+------------+
-| ```{=mediawiki}                                                                                           | NT         | July 29, 2015                           | *[Various](Windows_10#Updates_and_support "Various"){.wikilink}* | October 14, 2025[^87][^88]                             |                                             | 12         | 143        |
+| ```{=mediawiki}                                                                                           | NT         | July 29, 2015                           | *[Various](Windows_10#Updates_and_support "Various"){.wikilink}* | October 14, 2025                             |                                             | 12         | 143        |
 | {{version|o|[[Windows 10]]|show=|sortKey=NT 10.01}}                                                       | 10.0.19045 |                                         |                                                                  |                                                        |                                             |            |            |
 | ```                                                                                                       |            |                                         |                                                                  |                                                        |                                             |            |            |
 +-----------------------------------------------------------------------------------------------------------+------------+-----------------------------------------+------------------------------------------------------------------+------------------------------------------+-------------+                                             |            |            |
@@ -1056,7 +1056,7 @@ In 2021 the VFS for Git was superseded by **Scalar**.[^84]
 | {{version|co|[[Windows Server 2022]]|show=|sortKey=NT 10.11}}                                             | 10.0.20348 |                                         | {{N/A}}                                                          |                                          | 2031        |                                             |            |            |
 | ```                                                                                                       |            |                                         | ```                                                              |                                          |             |                                             |            |            |
 +-----------------------------------------------------------------------------------------------------------+------------+-----------------------------------------+------------------------------------------------------------------+------------------------------------------+-------------+---------------------------------------------+            |            |
-| ```{=mediawiki}                                                                                           | NT         | October 5, 2021                         | *[Various](Windows_11#Updates_and_support "Various"){.wikilink}* | October 10, 2028[^89] \| rowspan=\"2\"                 |                                             |            |            |
+| ```{=mediawiki}                                                                                           | NT         | October 5, 2021                         | *[Various](Windows_11#Updates_and_support "Various"){.wikilink}* | October 10, 2028 ([source](https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education)) \| rowspan=\"2\"                 |                                             |            |            |
 | {{version|c|[[Windows 11]]|show=|sortKey=NT 10.12}}                                                       | 10.0.26200 |                                         |                                                                  | `{{N/A}}`{=mediawiki}                                  |                                             |            |            |
 | ```                                                                                                       |            |                                         |                                                                  |                                                        |                                             |            |            |
 +-----------------------------------------------------------------------------------------------------------+------------+-----------------------------------------+------------------------------------------------------------------+------------------------------------------+-------------+---------------------------------------------+            |            |
@@ -1086,24 +1086,24 @@ In 2021 the VFS for Git was superseded by **Scalar**.[^84]
 {{Windows usage share}}
 ```
 Use of [Windows 10](Windows_10 "Windows 10"){.wikilink} has exceeded
-Windows 7 globally since early 2018.[^90]
+Windows 7 globally since early 2018.
 
 For desktop and laptop computers, according to [Net
 Applications](Net_Applications "Net Applications"){.wikilink} and
 [StatCounter](StatCounter "StatCounter"){.wikilink} (which track the use
 of operating systems in devices that are active on the Web), Windows was
 the most used operating-system family in August 2021, with around 91%
-usage share according to Net Applications[^91] and around 76% usage
-share according to StatCounter.[^92]
+usage share according to Net Applications ([source](https://www.netmarketshare.com/operating-system-market-share.aspx?options=%7B%22filter%22%3A%7B%22%24and%22%3A%5B%7B%22deviceType%22%3A%7B%22%24in%22%3A%5B%22Desktop%2Flaptop%22%5D%7D%7D%5D%7D%2C%22dateLabel%22%3A%22Custom%22%2C%22attributes%22%3A%22share%22%2C%22group%22%3A%22platform%22%2C%22sort%22%3A%7B%22share%22%3A-1%7D%2C%22id%22%3A%22platformsDesktop%22%2C%22dateInterval%22%3A%22Monthly%22%2C%22dateStart%22%3A%222021-08%22%2C%22dateEnd%22%3A%222021-08%22%2C%22segments%22%3A%22-1000%22%7D)) and around 76% usage
+share according to StatCounter ([source](https://gs.statcounter.com/os-market-share/desktop/worldwide/#monthly-202108-202108-bar))
 
 Including personal computers of all kinds (e.g., desktops, laptops,
 mobile devices, and game consoles), Windows OSes accounted for 32.67% of
 usage share in August 2021, compared to Android (highest, at 46.03%),
 [iOS](iOS "iOS"){.wikilink}\'s 13.76%,
 [iPadOS](iPadOS "iPadOS"){.wikilink}\'s 2.81%, and macOS\'s 2.51%,
-according to Net Applications[^93] and 30.73% of usage share in August
+according to Net Applications ([source](https://www.netmarketshare.com/operating-system-market-share.aspx?options=%7B%22filter%22%3A%7B%7D%2C%22dateLabel%22%3A%22Custom%22%2C%22attributes%22%3A%22share%22%2C%22group%22%3A%22platform%22%2C%22sort%22%3A%7B%22share%22%3A-1%7D%2C%22id%22%3A%22platformsDesktop%22%2C%22dateInterval%22%3A%22Monthly%22%2C%22dateStart%22%3A%222021-08%22%2C%22dateEnd%22%3A%222021-08%22%2C%22segments%22%3A%22-1000%22%7D)) and 30.73% of usage share in August
 2021, compared to Android (highest, at 42.56%), iOS/iPadOS\'s 16.53%,
-and macOS\'s 6.51%, according to StatCounter.[^94]
+and macOS\'s 6.51%, according to StatCounter ([source](https://gs.statcounter.com/os-market-share#monthly-202108-202108-bar))
 
 Those statistics do not include servers (including [cloud
 computing](cloud_computing "cloud computing"){.wikilink}, where Linux
@@ -1140,11 +1140,11 @@ or [freeze](Hang_(computing) "freeze"){.wikilink} the operating system.
 This was a source of instability as faulty applications could
 accidentally write into this region, potentially corrupting important
 operating system memory, which usually resulted in some form of system
-error and halt.[^95]
+error and halt ([source](http://www.microsoft.com/windowsxp/expertzone/chats/transcripts/bottchat.mspx))
 
 [Windows NT](Windows_NT "Windows NT"){.wikilink} was far more secure,
 implementing access privileges and full memory protection, and, while
-32-bit programs meeting the DoD\'s C2 security rating,[^96] yet these
+32-bit programs meeting the DoD\'s C2 security rating, ([source](https://www.itprotoday.com/security/windows-nt-security-part-1)) yet these
 advantages were
 nullified`{{Synthesis inline|date=November 2023}}`{=mediawiki} by the
 fact that, prior to [Windows
@@ -1160,21 +1160,21 @@ result, most home users still ran as administrator all the time. These
 architectural flaws, combined with Windows\'s very high popularity, made
 Windows a frequent target of [computer
 worm](computer_worm "computer worm"){.wikilink} and
-[virus](Computer_virus "virus"){.wikilink} writers.[^97][^98][^99]
+[virus](Computer_virus "virus"){.wikilink} writers ([source](http://www.schneier.com/crypto-gram-0506.html)) ([source](http://www.internetnews.com/dev-news/article.php/3601946)) ([source](https://www.statepress.com/article/2003/11/windows-intentionally-weak-on-worms-viruses))
 
 Furthermore, although Windows NT and its successors are designed for
 security (including on a network) and multi-user PCs, they were not
 initially designed with Internet security in mind as much, since, when
 it was first developed in the early 1990s, Internet use was less
-prevalent.[^100]
+prevalent ([source](http://www.infoplease.com/ipa/A0883396.html))
 
 In a 2002 strategy memo entitled \"Trustworthy computing\" sent to every
 Microsoft employee, Bill Gates declared that security should become
-Microsoft\'s highest priority.[^101][^102]
+Microsoft\'s highest priority ([source](https://www.wired.com/2002/01/bill-gates-trustworthy-computing/)) ([source](https://nonamesecurity.com/))
 
 [Windows Vista](Windows_Vista "Windows Vista"){.wikilink} introduced a
 privilege elevation system called [User Account
-Control](User_Account_Control "User Account Control"){.wikilink}.[^103]
+Control](User_Account_Control "User Account Control"){.wikilink} ([source](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-vista/cc507844(v=technet.10)))
 When logging in as a standard user, a logon session is created and a
 [token](Token_(Windows_NT_architecture) "token"){.wikilink} containing
 only the most basic privileges is assigned. In this way, the new logon
@@ -1190,13 +1190,13 @@ application requests higher privileges or \"Run as administrator\" is
 clicked, UAC will prompt for confirmation and, if consent is given
 (including administrator credentials if the account requesting the
 elevation is not a member of the administrators group), start the
-process using the unrestricted token.[^104]
+process using the unrestricted token ([source](http://weblogs.asp.net/kennykerr/archive/2006/09/29/Windows-Vista-for-Developers-_1320_-Part-4-_1320_-User-Account-Control.aspx))
 
 Leaked documents from 2013 to 2016 codenamed [Vault
 7](Vault_7 "Vault 7"){.wikilink} detail the capabilities of the
 [CIA](Central_Intelligence_Agency "CIA"){.wikilink} to perform
-electronic surveillance and cyber warfare,[^105] such as the ability to
-compromise operating systems such as Windows.[^106]
+electronic surveillance and cyber warfare, ([source](https://www.wired.com/2017/03/cia-can-hack-phone-pc-tv-says-wikileaks/)) such as the ability to
+compromise operating systems such as Windows ([source](http://www.computing.co.uk/ctg/news/3006021/vault-7-wikileaks-reveals-details-of-cias-hacks-of-android-iphone-windows-linux-macos-and-even-samsung-tvs))
 
 In August 2019, computer experts reported that the
 [BlueKeep](BlueKeep "BlueKeep"){.wikilink} security vulnerability,
@@ -1208,7 +1208,7 @@ execution](remote_code_execution "remote code execution"){.wikilink},
 may include related flaws, collectively named
 *[DejaBlue](DejaBlue "DejaBlue"){.wikilink}*, affecting newer Windows
 versions (i.e., [Windows 7](Windows_7 "Windows 7"){.wikilink} and all
-recent versions) as well.[^107] In addition, experts reported a
+recent versions) as well ([source](https://www.wired.com/story/dejablue-windows-bugs-worm-rdp/)) In addition, experts reported a
 Microsoft [security
 vulnerability](security_vulnerability "security vulnerability"){.wikilink},
 `{{CVE|2019-1162}}`{=mediawiki}, based on [legacy
@@ -1218,20 +1218,20 @@ ctfmon
 that affects all [Windows](Windows "Windows"){.wikilink} versions from
 [Windows XP](Windows_XP "Windows XP"){.wikilink} to the then most recent
 [Windows 10](Windows_10 "Windows 10"){.wikilink} versions; a patch to
-correct the flaw is available.[^108]
+correct the flaw is available ([source](https://threatpost.com/20-year-old-bug-legacy-microsoft-windows-users/147336/))
 
 Microsoft releases security patches through its [Windows
 Update](Windows_Update "Windows Update"){.wikilink} service
 approximately once a month (usually the [second
 Tuesday](Patch_Tuesday "second Tuesday"){.wikilink} of the month),
 although critical updates are made available at shorter intervals when
-necessary.[^109] Versions subsequent to Windows 2000 SP3 and Windows XP
+necessary ([source](http://www.eweek.com/c/a/Windows/Microsofts-Security-Response-Center-How-Little-Patches-Are-Made/)) Versions subsequent to Windows 2000 SP3 and Windows XP
 implemented automatic download and installation of updates,
 substantially increasing the number of users installing security
-updates.[^110]
+updates ([source](http://www.informationweek.com/news/security/vulnerabilities/showArticle.jhtml?articleID=50900297))
 
 Windows integrates the Windows Defender antivirus, which is seen as one
-of the best available.[^111] Windows also implements [Secure
+of the best available ([source](https://www.av-test.org/en/antivirus/home-windows/)) Windows also implements [Secure
 Boot](Secure_Boot "Secure Boot"){.wikilink}, [Control Flow
 Guard](Control-flow_integrity "Control Flow Guard"){.wikilink},
 ransomware protection, [BitLocker](BitLocker "BitLocker"){.wikilink}
@@ -1240,10 +1240,10 @@ disk encryption, a firewall, and Windows SmartScreen.
 In July 2024, Microsoft signalled an intention to limit kernel access
 and improve overall security, following a highly publicised [CrowdStrike
 update](2024_CrowdStrike-related_IT_outages "CrowdStrike update"){.wikilink}
-that caused 8.5 million Windows PCs to crash.[^112] Part of that
+that caused 8.5 million Windows PCs to crash ([source](https://9to5mac.com/2024/07/26/microsoft-starts-campaign-to-make-windows-security-more-like-mac-post-crowdstrike/)) Part of that
 initiative is to rewrite parts of Windows in
 [Rust](Rust_(programming_language) "Rust"){.wikilink}, a
-[memory-safe](memory-safe "memory-safe"){.wikilink} language.[^113]
+[memory-safe](memory-safe "memory-safe"){.wikilink} language ([source](https://www.theverge.com/2024/11/19/24299873/microsoft-windows-resiliency-initiative-crowdstrike-incident))
 
 ### File permissions {#file_permissions}
 
@@ -1278,7 +1278,7 @@ written for Windows out of the box. These include:
   Windows applications on x86-based platforms, including
   [UNIX](UNIX "UNIX"){.wikilink}, [Linux](Linux "Linux"){.wikilink} and
   [macOS](macOS "macOS"){.wikilink}. Wine developers refer to it as a
-  \"compatibility layer\"[^114] and use Windows-style APIs to emulate
+  \"compatibility layer\" ([source](http://www.winehq.org/)) and use Windows-style APIs to emulate
   Windows environment.
   - [CrossOver](CrossOver_(software) "CrossOver"){.wikilink} -- a Wine
     package with licensed fonts. Its developers are regular contributors
@@ -1297,7 +1297,7 @@ written for Windows out of the box. These include:
   Started in 1996 by Reece K. Sellin, the project was never completed,
   getting only to the stage of design discussions which featured a
   number of novel concepts until it was suspended in
-  2002.[^115][^116][^117]
+  2002 ([source](http://chronicle.com/article/A-Students-Dream-of-Creati/103396/)) ([source](http://www.advogato.org/person/chipx86/diary.html?start=134)) ([source](http://features.slashdot.org/story/98/08/31/2231220/freedows-splits))
 
 ## See also {#see_also}
 
@@ -1312,610 +1312,3 @@ written for Windows out of the box. These include:
 ```{=mediawiki}
 {{clear}}
 ```
-## References
-
-```{=mediawiki}
-{{Reflist}}
-```
-## External links {#external_links}
-
-```{=mediawiki}
-{{Sister project links |auto=1|display=Microsoft Windows}}
-```
-- ```{=mediawiki}
-  {{Official website|windows.com}}
-  ```
-
-- [Official Windows Blog](https://blogs.windows.com/)
-  `{{Webarchive|url=https://web.archive.org/web/20170115201731/https://blogs.windows.com/ |date=January 15, 2017 }}`{=mediawiki}
-
-- [Microsoft Developer Network](https://msdn.microsoft.com/)
-  `{{Webarchive|url=https://web.archive.org/web/20090107142701/http://msdn.microsoft.com/. |date=January 7, 2009 }}`{=mediawiki}
-
-- [Windows Developer
-  Center](https://developer.microsoft.com/en-us/windows/)
-  `{{Webarchive|url=https://web.archive.org/web/20161216202829/https://developer.microsoft.com/en-us/windows |date=December 16, 2016 }}`{=mediawiki}
-
-- [Microsoft Windows History
-  Timeline](https://web.archive.org/web/20070202222901/http://www.microsoft.com/windows/WinHistoryIntro.mspx)
-
-- [Pearson Education,
-  InformIT](https://www.informit.com/articles/article.aspx?p=1358665&rll=1)
-  `{{Webarchive|url=https://web.archive.org/web/20210628080123/https://www.informit.com/articles/article.aspx?p=1358665&rll=1 |date=June 28, 2021 }}`{=mediawiki} --
-  History of Microsoft Windows
-
-- [Microsoft Business Software
-  Solutions](https://www.microsoft.com/en-us/enterprise)
-  `{{Webarchive|url=https://web.archive.org/web/20191205181024/https://www.microsoft.com/en-us/enterprise/ |date=December 5, 2019 }}`{=mediawiki}
-
-- [Windows 10 release
-  Information](https://docs.microsoft.com/en-us/windows/release-information/)
-  `{{Webarchive|url=https://web.archive.org/web/20190507061309/https://docs.microsoft.com/en-us/windows/release-information/ |date=May 7, 2019 }}`{=mediawiki}
-
-[^1]:
-    ```{=mediawiki}
-    {{Cite web |last=Bellis |first=Mary |date=October 4, 2019 |title=The Unusual History of Microsoft Windows |url=https://www.thoughtco.com/unusual-history-of-microsoft-windows-1992140 |url-status=live |archive-url=https://web.archive.org/web/20200314052249/http://inventors.about.com/od/mstartinventions/a/Windows.htm?rd=1 |archive-date=March 14, 2020 |access-date=January 13, 2023}}
-    ```
-
-[^2]:
-
-[^3]:
-    ```{=mediawiki}
-    {{Cite web |title=Desktop Operating System Market Share Worldwide |url=https://gs.statcounter.com/os-market-share/desktop/worldwide/#monthly-202208-202306 |access-date=2023-07-16 |website=StatCounter Global Stats |language=en |archive-date=January 27, 2020 |archive-url=https://archive.today/20200127171354/https://gs.statcounter.com/os-market-share/desktop/worldwide/#monthly-202208-202306 |url-status=live }}
-    ```
-
-[^4]:
-    ```{=mediawiki}
-    {{Cite web |last=Keizer |first=Gregg |date=July 14, 2014 |title=Microsoft gets real, admits its device share is just 14% |url=https://www.computerworld.com/article/2490008/microsoft-gets-real--admits-its-device-share-is-just-14-.html |url-status=live |archive-url=https://web.archive.org/web/20160821210826/http://www.computerworld.com/article/2490008/microsoft-windows/microsoft-gets-real--admits-its-device-share-is-just-14-.html |archive-date=August 21, 2016 |website=[[Computerworld]] |publisher=[[IDG]] |quote=<nowiki>[</nowiki>Microsoft's chief operating officer<nowiki>]</nowiki> Turner's 14% came from a new forecast released last week by Gartner, which estimated Windows' share of the shipped device market last year was 14%, and would decrease slightly to 13.7% in 2014. Android will dominate, Gartner said, with a 48% share this year}}
-    ```
-
-[^5]:
-    ```{=mediawiki}
-    {{Cite web |title=Desktop Windows Version Market Share Worldwide |url=https://gs.statcounter.com/windows-version-market-share/desktop/worldwide/#monthly-202406-202507 |access-date=2025-07-07 |website=StatCounter Global Stats |language=en}}
-    ```
-
-[^6]:
-    ```{=mediawiki}
-    {{Cite web |title=RTOS: Embedded Real Time Operating Systems |url=http://www.microsoft.com/windowsembedded/en-us/products-solutions-overview.aspx |url-status=dead |archive-url=https://web.archive.org/web/20141215074031/http://www.microsoft.com/windowsembedded/en-us/products-solutions-overview.aspx |archive-date=December 15, 2014 |access-date=November 7, 2014 |website=microsoft.com |publisher=[[Microsoft]] |df=mdy-all}}
-    ```
-
-[^7]:
-    ```{=mediawiki}
-    {{Cite web |last=Edwards |first=Benj |date=2022-02-07 |title=Why Is Windows Called Windows? |url=https://www.howtogeek.com/781573/why-is-windows-called-windows/ |access-date=2024-09-03 |website=How-To Geek |language=en}}
-    ```
-
-[^8]:
-    ```{=mediawiki}
-    {{Cite web |title=A history of Windows |url=http://windows.microsoft.com/en-in/windows/history#T1=era0 |url-status=dead |archive-url=https://web.archive.org/web/20160611182917/http://windows.microsoft.com/en-in/windows/history#T1=era0 |archive-date=June 11, 2016 |access-date=2023-01-07 |website=Microsoft Windows |language=en-US}}
-    ```
-
-[^9]:
-    ```{=mediawiki}
-    {{Cite book |title=Microsoft C 5.0: C Language Reference Guide |publisher=Microsoft |year=1987 |pages=250–267}}
-    ```
-
-[^10]:
-    ```{=mediawiki}
-    {{Cite news |title=A legacy of Windows, part 1: Windows 1-2-3 – TechRepublic |language=en |work=TechRepublic |url=http://www.techrepublic.com/article/a-legacy-of-windows-part-1-windows-1-2-3/ |url-status=live |access-date=March 26, 2017 |archive-url=https://web.archive.org/web/20170327170048/http://www.techrepublic.com/article/a-legacy-of-windows-part-1-windows-1-2-3/ |archive-date=March 27, 2017}}
-    ```
-
-[^11]:
-    ```{=mediawiki}
-    {{Cite web |year=2006 |title=The Apple vs. Microsoft GUI Lawsuit |url=http://lowendmac.com/orchard/06/apple-vs-microsoft.html |url-status=live |archive-url=https://web.archive.org/web/20080304145809/http://lowendmac.com/orchard/06/apple-vs-microsoft.html |archive-date=March 4, 2008 |access-date=March 12, 2008}}
-    ```
-
-[^12]:
-    ```{=mediawiki}
-    {{Cite web |title=Apple Computer, Inc. v. MicroSoft Corp., 35 F.3d 1435 (9th Cir. 1994) |url=http://home.earthlink.net/~mjohnsen/Technology/Lawsuits/appvsms.html |url-status=dead |archive-url=https://web.archive.org/web/20071214033452/http://home.earthlink.net/~mjohnsen/Technology/Lawsuits/appvsms.html |archive-date=December 14, 2007 |access-date=March 12, 2008}}
-    ```
-
-[^13]:
-    ```{=mediawiki}
-    {{cite magazine |last1=Patton |first1=Carole |last2=Mace |first2=Scott |title=Windows Gets More Memory With Upgrade |magazine=[[InfoWorld]] |date=4 July 1988 |volume=10 |issue=27 |page=1 |url=https://books.google.com/books?id=4z4EAAAAMBAJ&pg=PA1 |access-date=9 January 2024 |issn=0199-6649 |archive-url=https://web.archive.org/web/20240109100230/https://books.google.com/books?id=4z4EAAAAMBAJ&pg=PA1 |archive-date=9 January 2024 |url-status=live }}
-    ```
-
-[^14]:
-    ```{=mediawiki}
-    {{Cite web |title=Windows Evolution |url=http://news.soft32.com/windows-evolution_1629.html |url-status=dead |archive-url=https://web.archive.org/web/20080208174626/http://news.soft32.com/windows-evolution_1629.html |archive-date=February 8, 2008 |publisher=Soft32.com News}}
-    ```
-
-[^15]:
-    ```{=mediawiki}
-    {{Cite web |title=Chronology of Personal Computer Software |url=http://www.islandnet.com/~kpolsson/compsoft/soft1991.htm |url-status=dead |archive-url=https://web.archive.org/web/20120211132458/http://www.islandnet.com/~kpolsson/compsoft/soft1991.htm |archive-date=February 11, 2012}}
-    ```
-
-[^16]:
-    ```{=mediawiki}
-    {{Cite web |title=Microsoft Company |url=http://www.thocp.net/companies/microsoft/microsoft_company.htm |url-status=dead |archive-url=https://web.archive.org/web/20080514211138/http://www.thocp.net/companies/microsoft/microsoft_company.htm |archive-date=May 14, 2008}}
-    ```
-
-[^17]:
-    ```{=mediawiki}
-    {{Cite web |title=Windows 3.1 Standard Edition Support Lifecycle |url=http://support.microsoft.com/lifecycle/?LN=en-us&p1=3078&x=10&y=11 |url-status=dead |archive-url=https://web.archive.org/web/20120112112159/http://support.microsoft.com/lifecycle/?LN=en-us&p1=3078&x=10&y=11 |archive-date=January 12, 2012 |access-date=January 3, 2011}}
-    ```
-
-[^18]:
-    ```{=mediawiki}
-    {{Cite web |title=Microsoft Windows Simplified Chinese 3.2 Upgrade Is Available |url=http://support.microsoft.com/kb/129451 |url-status=dead |archive-url=https://web.archive.org/web/20061108051648/http://support.microsoft.com/kb/129451 |archive-date=November 8, 2006 |website=Microsoft Support |publisher=Microsoft}}
-    ```
-
-[^19]:
-    ```{=mediawiki}
-    {{Cite web |date=October 30, 2003 |title=Microsoft Windows Simplified Chinese 3.2 Upgrade Is Available |url=http://support.microsoft.com/default.aspx?scid=kb;en-us;129451 |url-status=dead |archive-url=https://web.archive.org/web/20110524050602/http://support.microsoft.com/default.aspx?scid=kb;en-us;129451 |archive-date=May 24, 2011 |access-date=September 4, 2009 |publisher=Microsoft}}
-    ```
-
-[^20]:
-    ```{=mediawiki}
-    {{Cite news |last=Fried |first=Ina |date=August 25, 2010 |title=Windows 95 turns 15: Has Microsoft's OS peaked? |url=http://www.cnn.com/2010/TECH/web/08/25/cnet.microsoft.windows/index.html |url-status=live |archive-url=https://web.archive.org/web/20100826141242/http://www.cnn.com/2010/TECH/web/08/25/cnet.microsoft.windows/index.html |archive-date=August 26, 2010 |access-date=August 22, 2012 |publisher=CNET/CNN Tech}}
-    ```
-
-[^21]:
-    ```{=mediawiki}
-    {{Cite web |date=April 30, 1996 |title=Microsoft Internet Explorer Web Browser Available on All Major Platforms, Offers Broadest International Support |url=https://news.microsoft.com/1996/04/30/microsoft-internet-explorer-web-browser-available-on-all-major-platforms-offers-broadest-international-support/ |url-status=live |archive-url=https://web.archive.org/web/20080115072757/http://www.microsoft.com/presspass/press/1996/apr96/iemompr.mspx |archive-date=January 15, 2008 |access-date=February 14, 2011 |website=News Center |publisher=Microsoft |location=[[San Jose, California]]}}
-    ```
-
-[^22]:
-    ```{=mediawiki}
-    {{Cite web |title=Windows 95 Support Lifecycle |url=http://support.microsoft.com/lifecycle/?p1=7864 |url-status=live |archive-url=https://web.archive.org/web/20121122121129/http://support.microsoft.com/lifecycle/?p1=7864 |archive-date=November 22, 2012 |access-date=January 3, 2011 |publisher=Microsoft}}
-    ```
-
-[^23]:
-    ```{=mediawiki}
-    {{Cite web |title=Windows 98 Standard Edition Support Lifecycle |url=http://support.microsoft.com/lifecycle/?p1=6513 |url-status=live |archive-url=https://web.archive.org/web/20121122120808/http://support.microsoft.com/lifecycle/?p1=6513 |archive-date=November 22, 2012 |access-date=January 3, 2011 |publisher=Microsoft}}
-    ```
-
-[^24]:
-    ```{=mediawiki}
-    {{Cite web |date=December 4, 2001 |title=Improving "Cold Boot" Time for System Manufacturers |url=http://www.microsoft.com/whdc/archive/fast-boot.mspx |url-status=dead |archive-url=https://web.archive.org/web/20100213120324/http://www.microsoft.com/whdc/archive/fast-boot.mspx |archive-date=February 13, 2010 |access-date=August 26, 2010 |publisher=Microsoft}}
-    ```
-
-[^25]:
-    ```{=mediawiki}
-    {{Cite magazine |title=Windows Millennium Edition: All About Me |url=http://www.pcworld.com/article/17791/article.html |url-status=dead |magazine=PC World |archive-url=https://web.archive.org/web/20130801115257/http://www.pcworld.com/article/17791/article.html |archive-date=August 1, 2013 |access-date=May 21, 2013}}
-    ```
-
-[^26]:
-    ```{=mediawiki}
-    {{Cite web |date=May 26, 2006 |title=The 25 Worst Tech Products of All Time |url=https://www.pcworld.com/article/535838/worst_products_ever.html |url-status=live |archive-url=https://web.archive.org/web/20230107210308/https://www.pcworld.com/article/535838/worst_products_ever.html |archive-date=January 7, 2023 |access-date=January 7, 2023 |website=[[PC World]] |publisher=[[International Data Group|IDG]]}}
-    ```
-
-[^27]:
-    ```{=mediawiki}
-    {{Cite book |last=Custer |first=Helen |url=https://archive.org/details/insidewindowsnt00cust |title=Inside Windows NT |publisher=Microsoft Press |year=1993 |isbn=1-55615-481-X |location=Redmond |url-access=registration}}
-    ```
-
-[^28]:
-
-[^29]:
-    ```{=mediawiki}
-    {{Cite web |last=Thurrott |first=Paul |date=January 24, 2003 |title=Windows Server 2003: The Road To Gold – Part One: The Early Years |url=http://www.winsupersite.com/reviews/winserver2k3_gold1.asp |archive-url=https://web.archive.org/web/20050101005634/http://www.winsupersite.com/reviews/winserver2k3_gold1.asp |archive-date=January 1, 2005 |access-date=May 28, 2012}}
-    ```
-
-[^30]:
-    ```{=mediawiki}
-    {{Cite web |title=Windows XP review |url=http://reviews.cnet.com/windows/microsoft-windows-xp-home/4505-3672_7-6534881.html |url-status=dead |archive-url=https://web.archive.org/web/20130526024030/http://reviews.cnet.com/windows/microsoft-windows-xp-home/4505-3672_7-6534881.html |archive-date=May 26, 2013 |access-date=May 24, 2013 |website=CNET}}
-    ```
-
-[^31]:
-    ```{=mediawiki}
-    {{Cite web |date=March 12, 2002 |title=Windows XP Program Compatibility Wizard |url=https://www.serverwatch.com/guides/windows-xp-program-compatibility-wizard/ |url-status=live |archive-url=https://web.archive.org/web/20211113012030/https://www.serverwatch.com/guides/windows-xp-program-compatibility-wizard/ |archive-date=November 13, 2021 |access-date=November 13, 2021 |website=ServerWatch}}
-    ```
-
-[^32]:
-    ```{=mediawiki}
-    {{Cite news |last=David Coursey |date=October 25, 2001 |title=The 10 top things you MUST know about Win XP |work=[[ZDNet]] |url=http://review.zdnet.com/4520-6033_16-4206552.html |url-status=dead |access-date=July 22, 2008 |archive-url=http://webarchive.loc.gov/all/20090403131228/http://review.zdnet.com/4520-6033_16-4206552.html |archive-date=April 3, 2009}}
-    ```
-
-[^33]:
-    ```{=mediawiki}
-    {{Cite web |last=David Coursey |date=August 31, 2001 |title=Your top Windows XP questions answered! (Part One) |url=http://review.zdnet.com/4520-6033_16-4206367.html |archive-url=https://web.archive.org/web/20071219121319/http://review.zdnet.com/4520-6033_16-4206367.html |archive-date=December 19, 2007 |access-date=January 3, 2011 |website=[[ZDNet]] |publisher=[[CBS Interactive|CNET Networks]]}}
-    ```
-
-[^34]:
-    ```{=mediawiki}
-    {{Cite web |date=September 3, 2002 |title=A Look at Freestyle and Mira |url=http://www.winsupersite.com/article/showcase/a-look-at-freestyle-and-mira.aspx |access-date=January 3, 2011 |website=Paul Thurrott's SuperSite for Windows |publisher=Penton |archive-date=June 28, 2018 |archive-url=https://web.archive.org/web/20180628184858/http://www.itprotoday.com/article/showcase/a-look-at-freestyle-and-mira.aspx |url-status=dead }}
-    ```
-
-[^35]:
-    ```{=mediawiki}
-    {{Cite web |title=Windows XP Professional Lifecycle Support |url=http://support.microsoft.com/lifecycle/?p1=3223 |url-status=live |archive-url=https://web.archive.org/web/20130227071350/http://support.microsoft.com/lifecycle/?p1=3223 |archive-date=February 27, 2013 |access-date=January 3, 2011}}
-    ```
-
-[^36]:
-
-[^37]:
-    ```{=mediawiki}
-    {{cite web |title=Windows Server 2003 R2 - Microsoft Lifecycle |url=https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2003-r2 |website=Microsoft Learn |publisher=Microsoft |access-date=27 November 2025 |language=en-us}}
-    ```
-
-[^38]:
-    ```{=mediawiki}
-    {{Cite web |last=Nash |first=Mike |date=October 28, 2008 |title=Windows 7 Unveiled Today at PDC 2008 |url=https://blogs.windows.com/windowsexperience/2008/10/28/windows-7-unveiled-today-at-pdc-2008/ |url-status=live |archive-url=https://web.archive.org/web/20081101011844/http://windowsteamblog.com/blogs/windows7/archive/2008/10/28/windows-7-unveiled-today-at-pdc-2008.aspx |archive-date=November 1, 2008 |access-date=November 11, 2008 |website=Windows Experience Blog |publisher=Microsoft}}
-    ```
-
-[^39]:
-    ```{=mediawiki}
-    {{Cite web |last1=Kiriaty |first1=Yochay |last2=Goldshtein |first2=Sasha |date=2009 |title=Windows 7 Taskbar APIs |url=https://docs.microsoft.com/en-us/archive/msdn-magazine/2009/brownfield/windows-7-taskbar-apis |url-status=live |archive-url=https://web.archive.org/web/20210821123232/https://docs.microsoft.com/en-us/archive/msdn-magazine/2009/brownfield/windows-7-taskbar-apis |archive-date=August 21, 2021 |access-date=August 21, 2021 |website=docs.microsoft.com |language=en-us}}
-    ```
-
-[^40]:
-    ```{=mediawiki}
-    {{Cite web |last=LeBlanc |first=Brandon |date=October 28, 2008 |title=How Libraries & HomeGroup Work Together in Windows 7 |url=https://blogs.windows.com/windowsexperience/2008/10/28/how-libraries-homegroup-work-together-in-windows-7/ |url-status=live |archive-url=https://web.archive.org/web/20081102042853/http://windowsteamblog.com/blogs/windowsexperience/archive/2008/10/28/how-libraries-amp-homegroup-work-together-in-windows-7.aspx |archive-date=November 2, 2008 |access-date=November 11, 2008 |website=Windows Experience Blog |publisher=Microsoft}}
-    ```
-
-[^41]:
-    ```{=mediawiki}
-    {{Cite web |title=New Windows 8 hardware specs hint at 7-inch tablets and a Microsoft Reader |url=https://www.zdnet.com/article/new-windows-8-hardware-specs-hint-at-7-inch-tablets-and-a-microsoft-reader/ |url-status=live |archive-url=https://web.archive.org/web/20141204160922/http://www.zdnet.com/new-windows-8-hardware-specs-hint-at-7-inch-tablets-and-a-microsoft-reader-7000013271/ |archive-date=December 4, 2014 |access-date=March 29, 2013 |publisher=ZDNet}}
-    ```
-
-[^42]:
-    ```{=mediawiki}
-    {{Cite web |last=Paul |first=Ian |date=July 5, 2021 |title=How to Take Screenshots in Windows 10, 8, and 7 |url=https://www.lifewire.com/take-screenshot-windows-7-8-10-4049964 |url-status=live |archive-url=https://web.archive.org/web/20220319081530/https://www.lifewire.com/take-screenshot-windows-7-8-10-4049964 |archive-date=March 19, 2022 |access-date=August 11, 2021}}
-    ```
-
-[^43]:
-    ```{=mediawiki}
-    {{Cite web |last=Case |first=Loyd |title=Test Driving Windows 8 RTM |url=https://www.pcworld.com/article/460667/windows_8_install_and_test_drive_welcome_to_microsofts_brave_new_world.html |url-status=live |archive-url=https://web.archive.org/web/20230107205229/https://www.pcworld.com/article/460667/windows_8_install_and_test_drive_welcome_to_microsofts_brave_new_world.html |archive-date=January 7, 2023 |access-date=January 7, 2023 |website=PC World |publisher=IDG}}
-    ```
-
-[^44]:
-    ```{=mediawiki}
-    {{Cite web |last=Rosoff |first=Matt |title=Here's Everything You Wanted To Know About Microsoft's Upcoming iPad Killers |url=http://articles.businessinsider.com/2012-02-09/tech/31040510_1_steven-sinofsky-pcs-microsoft-first |url-status=dead |archive-url=https://web.archive.org/web/20130122030754/http://articles.businessinsider.com/2012-02-09/tech/31040510_1_steven-sinofsky-pcs-microsoft-first |archive-date=January 22, 2013 |access-date=February 10, 2012 |website=[[Business Insider]]}}
-    ```
-
-[^45]:
-    ```{=mediawiki}
-    {{Cite web |date=April 16, 2012 |title=Announcing the Windows 8 Editions |url=http://windowsteamblog.com/windows/b/bloggingwindows/archive/2012/04/16/announcing-the-windows-8-editions.aspx |url-status=dead |archive-url=https://web.archive.org/web/20120418070243/http://windowsteamblog.com/windows/b/bloggingwindows/archive/2012/04/16/announcing-the-windows-8-editions.aspx |archive-date=April 18, 2012 |access-date=April 17, 2012 |publisher=Microsoft}}
-    ```
-
-[^46]:
-    ```{=mediawiki}
-    {{Cite web |title=Building Windows for the ARM processor architecture |url=http://blogs.msdn.com/b/b8/archive/2012/02/09/building-windows-for-the-arm-processor-architecture.aspx |url-status=dead |archive-url=https://web.archive.org/web/20121126020149/http://blogs.msdn.com/b/b8/archive/2012/02/09/building-windows-for-the-arm-processor-architecture.aspx |archive-date=November 26, 2012 |access-date=November 21, 2012 |publisher=Microsoft}}
-    ```
-
-[^47]:
-    ```{=mediawiki}
-    {{Cite web |date=May 17, 2012 |title=Microsoft talks Windows Store features, Metro app sandboxing for Windows 8 developers |url=https://www.theverge.com/2012/5/17/3026590/microsoft-windows-8-developers-windows-store-sandboxing |url-status=live |archive-url=https://web.archive.org/web/20120910150803/http://www.theverge.com/2012/5/17/3026590/microsoft-windows-8-developers-windows-store-sandboxing |archive-date=September 10, 2012 |access-date=September 8, 2012 |website=[[The Verge]] |publisher=[[Vox Media]]}}
-    ```
-
-[^48]:
-    ```{=mediawiki}
-    {{Cite news |last=Miller |first=Michael |title=Build: More Details On Building Windows 8 Metro Apps |work=PC Magazine |url=http://forwardthinking.pcmag.com/show-reports/287736-build-more-details-on-building-windows-8-metro-apps |url-status=dead |access-date=February 10, 2012 |archive-url=https://web.archive.org/web/20120217202913/http://forwardthinking.pcmag.com/show-reports/287736-build-more-details-on-building-windows-8-metro-apps |archive-date=February 17, 2012}}
-    ```
-
-[^49]:
-    ```{=mediawiki}
-    {{Cite web |title=Windows 8.1 now available! |url=http://blogs.windows.com/windows/b/bloggingwindows/archive/2013/10/17/windows-8-1-now-available.aspx |url-status=dead |archive-url=https://web.archive.org/web/20131019035341/http://blogs.windows.com/windows/b/bloggingwindows/archive/2013/10/17/windows-8-1-now-available.aspx |archive-date=October 19, 2013 |access-date=October 31, 2013 |website=blogs.windows.com}}
-    ```
-
-[^50]:
-    ```{=mediawiki}
-    {{Cite web |date=September 30, 2014 |title=Announcing Windows 10 – Windows Blog |url=http://blogs.windows.com/bloggingwindows/2014/09/30/announcing-windows-10/ |url-status=dead |archive-url=https://web.archive.org/web/20150910084428/https://blogs.windows.com/bloggingwindows/2014/09/30/announcing-windows-10/ |archive-date=September 10, 2015 |access-date=September 30, 2014 |df=mdy-all}}
-    ```
-
-[^51]:
-
-[^52]:
-    ```{=mediawiki}
-    {{Cite web |last=Bright |first=Peter |date=May 24, 2017 |title=Windows switch to Git almost complete: 8,500 commits and 1,760 builds each day |url=https://arstechnica.com/information-technology/2017/05/90-of-windows-devs-now-using-git-creating-1760-windows-builds-per-day/ |url-status=live |archive-url=https://web.archive.org/web/20170524171707/https://arstechnica.com/information-technology/2017/05/90-of-windows-devs-now-using-git-creating-1760-windows-builds-per-day/ |archive-date=May 24, 2017 |website=[[Ars Technica]] |publisher=[[Condé Nast]]}}
-    ```
-
-[^53]:
-    ```{=mediawiki}
-    {{Cite web |title=Window 10 Home and Pro Lifecycle |url=https://docs.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro |url-status=live |archive-url=https://web.archive.org/web/20210610190436/https://docs.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro |archive-date=June 10, 2021 |access-date=July 2, 2021 |publisher=[[Microsoft]]}}
-    ```
-
-[^54]:
-    ```{=mediawiki}
-    {{Cite web |title=Window 10 Enterprise and Education Lifecycle |url=https://docs.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-and-education |url-status=live |archive-url=https://web.archive.org/web/20210701160716/https://docs.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-and-education |archive-date=July 1, 2021 |access-date=July 2, 2021 |publisher=[[Microsoft]]}}
-    ```
-
-[^55]:
-    ```{=mediawiki}
-    {{Cite web |last=Leznek |first=Jason |date=April 27, 2023 |title=Windows client roadmap update |url=https://techcommunity.microsoft.com/t5/windows-it-pro-blog/windows-client-roadmap-update/ba-p/3805227 |access-date=May 1, 2023 |website=Microsoft |archive-date=September 3, 2023 |archive-url=https://web.archive.org/web/20230903135714/https://techcommunity.microsoft.com/t5/windows-it-pro-blog/windows-client-roadmap-update-april-2023/ba-p/3805227 |url-status=live }}
-    ```
-
-[^56]:
-    ```{=mediawiki}
-    {{Cite news |last=Bowden |first=Zack |date=April 27, 2023 |title=Windows 10 is finished — Microsoft confirms 'version 22H2' is the last |work=Windows Central |url=https://www.windowscentral.com/software-apps/windows-10/windows-10-is-finished-microsoft-confirms-version-22h2-is-the-last |access-date=May 1, 2023 |archive-date=September 3, 2023 |archive-url=https://web.archive.org/web/20230903135717/https://www.windowscentral.com/software-apps/windows-10/windows-10-is-finished-microsoft-confirms-version-22h2-is-the-last |url-status=live }}
-    ```
-
-[^57]:
-    ```{=mediawiki}
-    {{Cite web |last=Cox |first=George |title=Windows 11 release date is October 5 |url=https://www.thespectrum.com/story/news/local/mesquite/2021/09/13/pc-periodicals-windows-11-release-date-october-5/8316090002/ |url-status=live |archive-url=https://web.archive.org/web/20230218183810/https://www.thespectrum.com/story/news/local/mesquite/2021/09/13/pc-periodicals-windows-11-release-date-october-5/8316090002/ |archive-date=February 18, 2023 |access-date=September 18, 2021 |website=The Spectrum |language=en-US}}
-    ```
-
-[^58]:
-    ```{=mediawiki}
-    {{Cite web |last=Warren |first=Tom |date=June 24, 2021 |title=Microsoft announces Windows 11, with a new design, Start menu, and more |url=https://www.theverge.com/2021/6/24/22546791/microsoft-windows-11-announcement-features-updates |url-status=live |archive-url=https://web.archive.org/web/20210624150725/https://www.theverge.com/2021/6/24/22546791/microsoft-windows-11-announcement-features-updates |archive-date=June 24, 2021 |access-date=June 24, 2021 |website=The Verge |language=en}}
-    ```
-
-[^59]:
-    ```{=mediawiki}
-    {{Cite web |title=Windows 11 Specs and System Requirements |url=https://www.microsoft.com/en-us/windows/windows-11-specifications |url-status=live |archive-url=https://web.archive.org/web/20220531013104/https://www.microsoft.com/en-us/windows/windows-11-specifications |archive-date=May 31, 2022 |access-date=May 31, 2022 |publisher=Microsoft}}
-    ```
-
-[^60]:
-    ```{=mediawiki}
-    {{Cite web |last=Warren |first=Tom |date=April 6, 2023 |title=Microsoft's Windows 365 Cloud PCs get more flexible, LG TV integration, and more |url=https://www.theverge.com/2023/4/6/23672363/microsoft-windows-365-frontline-lg-tv-integration-features |website=[[The Verge]] |access-date=June 2, 2023 |archive-date=September 3, 2023 |archive-url=https://web.archive.org/web/20230903135720/https://www.theverge.com/2023/4/6/23672363/microsoft-windows-365-frontline-lg-tv-integration-features |url-status=live }}
-    ```
-
-[^61]:
-    ```{=mediawiki}
-    {{Cite web |last=Foley |first=Mary Jo |date=July 14, 2021 |title=Microsoft brings Windows to the cloud with Windows 365 and Cloud PC |url=https://www.zdnet.com/article/microsoft-brings-windows-to-the-cloud-with-windows-365-and-cloud-pc/ |url-status=live |archive-url=https://web.archive.org/web/20210728074255/https://www.zdnet.com/article/microsoft-brings-windows-to-the-cloud-with-windows-365-and-cloud-pc/ |archive-date=July 28, 2021 |access-date=July 14, 2021 |website=ZDNet}}
-    ```
-
-[^62]:
-    ```{=mediawiki}
-    {{Cite news |last=Tilley |first=Aaron |date=July 14, 2021 |title=Microsoft Aims to Put Windows in Hands of Apple, Android Users Through Hybrid Work |work=[[The Wall Street Journal]] |url=https://www.wsj.com/articles/microsoft-aims-to-put-windows-in-hands-of-apple-android-users-through-hybrid-work-11626274801 |url-status=live |url-access=subscription |access-date=July 15, 2021 |archive-url=https://web.archive.org/web/20210728132315/https://www.wsj.com/articles/microsoft-aims-to-put-windows-in-hands-of-apple-android-users-through-hybrid-work-11626274801 |archive-date=July 28, 2021 |issn=0099-9660}}
-    ```
-
-[^63]:
-    ```{=mediawiki}
-    {{Cite news |last=Higgins |first=Tim |date=June 23, 2021 |title=Apple's Fight for Control Over Apps Moves to Congress and EU |work=[[The Wall Street Journal]] |url=https://www.wsj.com/articles/apples-fight-for-control-over-apps-moves-to-congress-and-eu-11624440601 |url-status=live |url-access=subscription |access-date=July 15, 2021 |archive-url=https://web.archive.org/web/20210728075524/https://www.wsj.com/articles/apples-fight-for-control-over-apps-moves-to-congress-and-eu-11624440601 |archive-date=July 28, 2021 |issn=0099-9660}}
-    ```
-
-[^64]:
-    ```{=mediawiki}
-    {{Cite web |title=Microsoft unveils Windows 365, a Windows 10 PC in the cloud |url=https://www.engadget.com/windows-365-cloud-virtual-pc-150022333.html |url-status=live |archive-url=https://web.archive.org/web/20210728080818/https://www.engadget.com/windows-365-cloud-virtual-pc-150022333.html |archive-date=July 28, 2021 |access-date=July 15, 2021 |website=Engadget |date=July 14, 2021 |language=en-US}}
-    ```
-
-[^65]:
-    ```{=mediawiki}
-    {{Cite web |title=Windows 365 Cloud PC {{!}}
-    ```
-    Microsoft \|url=<https://www.microsoft.com/en-us/windows-365>
-    \|url-status=live
-    \|archive-url=<https://web.archive.org/web/20210728090712/https://www.microsoft.com/en-us/windows-365>
-    \|archive-date=July 28, 2021 \|access-date=July 15, 2021
-    \|website=www.microsoft.com \|language=en-us}}
-
-[^66]:
-    ```{=mediawiki}
-    {{Cite web |last=Hill |first=Paul |date=August 2, 2021 |title=Microsoft announces the general availability of Windows 365 |url=https://www.neowin.net/news/microsoft-announces-the-general-availability-of-windows-365/ |url-status=live |archive-url=https://web.archive.org/web/20210802173719/https://www.neowin.net/news/microsoft-announces-the-general-availability-of-windows-365/ |archive-date=August 2, 2021 |access-date=August 2, 2021 |website=Neowin}}
-    ```
-
-[^67]:
-
-[^68]:
-    ```{=mediawiki}
-    {{Cite web |last=Bott |first=Ed |date=October 7, 2019 |title=Windows 10 on Arm: What you need to know before you buy a Surface Pro X |url=https://www.zdnet.com/article/windows-10-on-arm-what-you-need-to-know-before-you-buy-a-surface-pro-x/ |url-status=live |archive-url=https://web.archive.org/web/20210701045005/https://www.zdnet.com/article/windows-10-on-arm-what-you-need-to-know-before-you-buy-a-surface-pro-x/ |archive-date=July 1, 2021 |access-date=June 14, 2021 |website=[[ZDNet]]}}
-    ```
-
-[^69]:
-    ```{=mediawiki}
-    {{Cite web |last=Anand Lal Shimpi |title=The Xbox One – Mini Review & Comparison to Xbox 360/PS4 |url=http://www.anandtech.com/show/7528/the-xbox-one-mini-review-hardware-analysis |url-status=dead |archive-url=https://web.archive.org/web/20141012063931/http://www.anandtech.com/show/7528/the-xbox-one-mini-review-hardware-analysis |archive-date=October 12, 2014 |access-date=October 21, 2014 |website=anandtech.com}}
-    ```
-
-[^70]:
-    ```{=mediawiki}
-    {{Cite web |title=Xbox One: Hardware and software specs detailed and analyzed – Three operating systems in one |url=http://www.extremetech.com/gaming/156467-xbox-one-hardware-and-software-specs-detailed-and-analyzed |url-status=dead |archive-url=https://web.archive.org/web/20131116221155/http://www.extremetech.com/gaming/156467-xbox-one-hardware-and-software-specs-detailed-and-analyzed |archive-date=November 16, 2013 |access-date=December 1, 2013 |publisher=ExtremeTech}}
-    ```
-
-[^71]:
-    ```{=mediawiki}
-    {{Cite web |title=How to use the Offline System Update Diagnostic Tool on Xbox One |url=http://support.xbox.com/xbox-one/system/offline-system-update-diagnostic-tool |url-status=dead |archive-url=https://web.archive.org/web/20210427233154/https://support.xbox.com/xbox-one/system/offline-system-update-diagnostic-tool |archive-date=April 27, 2021 |access-date=November 30, 2013 |website=Xbox Official Site |publisher=Microsoft}}
-    ```
-
-[^72]:
-    ```{=mediawiki}
-    {{Cite web |title=Xbox One Is "Literally a Windows Device" |url=http://www.gamespot.com/articles/xbox-one-is-literally-a-windows-device/1100-6430425/ |url-status=live |archive-url=https://web.archive.org/web/20151227060719/http://www.gamespot.com/articles/xbox-one-is-literally-a-windows-device/1100-6430425/ |archive-date=December 27, 2015 |website=GameSpot}}
-    ```
-
-[^73]:
-    ```{=mediawiki}
-    {{Cite web |title=New Xbox One Update Will Make Some Functionality 50 Percent Faster |url=http://www.gamespot.com/articles/new-xbox-one-update-will-make-some-functionality-5/1100-6430524/ |url-status=live |archive-url=https://web.archive.org/web/20160202102914/http://www.gamespot.com/articles/new-xbox-one-update-will-make-some-functionality-5/1100-6430524/ |archive-date=February 2, 2016 |website=GameSpot}}
-    ```
-
-[^74]:
-    ```{=mediawiki}
-    {{Cite web |last=Tom Warren |date=June 16, 2015 |title=Xbox One dashboard update includes a huge new design and Cortana |url=https://www.theverge.com/2015/6/15/8786501/microsoft-xbox-one-dashboard-update-features |url-status=live |archive-url=https://web.archive.org/web/20170708210651/https://www.theverge.com/2015/6/15/8786501/microsoft-xbox-one-dashboard-update-features |archive-date=July 8, 2017 |website=The Verge |publisher=Vox Media}}
-    ```
-
-[^75]:
-    ```{=mediawiki}
-    {{Cite web |last=Eric Qualls |title=Xbox 360 and Xbox Games Backwards Compatibility |url=http://xbox.about.com/od/xbox360faqs/f/x360bcfaq.htm |url-status=live |archive-url=https://web.archive.org/web/20150928070914/http://xbox.about.com/od/xbox360faqs/f/x360bcfaq.htm |archive-date=September 28, 2015 |website=About.com Tech}}
-    ```
-
-[^76]:
-    ```{=mediawiki}
-    {{Cite web |last=Chen |first=Raymond |date=January 22, 2018 |title=The history of change-packing tools at Microsoft (so far) |url=https://devblogs.microsoft.com/oldnewthing/20180122-00/?p=97855 |url-status=live |archive-url=https://web.archive.org/web/20220525102009/https://devblogs.microsoft.com/oldnewthing/20180122-00/?p=97855 |archive-date=May 25, 2022 |access-date=September 2, 2023 |website=The Old New Thing |publisher=Microsoft Developer Blogs (DevBlogs)}}
-    ```
-
-[^77]:
-    ```{=mediawiki}
-    {{Cite web |last=Lewis |first=Andy |date=2013-06-26 |title=Visual Studio 2013 Preview: Git version control and Team Foundation Build |url=https://devblogs.microsoft.com/devops/visual-studio-2013-preview-git-version-control-and-team-foundation-build/ |access-date=2023-09-02 |website=Azure DevOps Blog |publisher=Microsoft Developer Blogs (DevBlogs) |language=en-US |archive-date=September 3, 2023 |archive-url=https://web.archive.org/web/20230903135727/https://devblogs.microsoft.com/devops/visual-studio-2013-preview-git-version-control-and-team-foundation-build/ |url-status=live }}
-    ```
-
-[^78]:
-    ```{=mediawiki}
-    {{Cite web |last=Harry |first=Brian |date=2017-02-03 |title=Scaling Git (and some back story) |url=https://devblogs.microsoft.com/bharry/scaling-git-and-some-back-story/ |access-date=2023-09-02 |website=Brian Harry's Blog |publisher=Microsoft Developer Blogs (DevBlogs) |language=en-US |archive-date=September 3, 2023 |archive-url=https://web.archive.org/web/20230903135724/https://devblogs.microsoft.com/bharry/scaling-git-and-some-back-story/ |url-status=live }}
-    ```
-
-[^79]:
-
-[^80]:
-    ```{=mediawiki}
-    {{Cite web |date=May 24, 2017 |title=The largest Git repo on the planet |url=https://devblogs.microsoft.com/bharry/the-largest-git-repo-on-the-planet/ |url-status=live |archive-url=https://web.archive.org/web/20211006233017/https://devblogs.microsoft.com/bharry/the-largest-git-repo-on-the-planet/ |archive-date=October 6, 2021 |access-date=October 8, 2021 |website=Brian Harry's Blog |language=en-US}}
-    ```
-
-[^81]:
-
-[^82]:
-    ```{=mediawiki}
-    {{Cite book |last1=Chacon |first1=Scott |last2=Straub |first2=Ben |date=2014 |title=Pro Git |publisher=Apress |others=The version found here has been updated with corrections and additions from hundreds of contributors. |isbn=978-1-4842-0077-3 |edition=2nd |chapter=2.1 Git Basics – Getting a Git Repository: Cloning an Existing Repository |chapter-url=https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository#_git_cloning |via=the Git Project |access-date=September 2, 2023 |archive-date=September 1, 2023 |archive-url=https://web.archive.org/web/20230901193044/https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository#_git_cloning |url-status=live }}
-    ```
-
-[^83]:
-    ```{=mediawiki}
-    {{Cite web |last=Bright |first=Peter |date=February 6, 2017 |title=Microsoft hosts the Windows source in a monstrous 300&nbsp;GB Git repository |url=https://arstechnica.com/information-technology/2017/02/microsoft-hosts-the-windows-source-in-a-monstrous-300gb-git-repository/ |url-status=live |archive-url=https://web.archive.org/web/20171226073905/https://arstechnica.com/information-technology/2017/02/microsoft-hosts-the-windows-source-in-a-monstrous-300gb-git-repository/ |archive-date=December 26, 2017 |access-date=December 26, 2017 |website=Ars Technica |df=mdy-all }}
-    ```
-
-[^84]:
-    ```{=mediawiki}
-    {{Cite web |last=Stolee |first=Derrick |date=May 28, 2020 |title=Frequently Asked Questions: Why Are You Abandoning VFS for Git? |url=https://github.com/microsoft/VFSForGit/blob/3790eb06e14d88d71af11958414b59fd3cb2e65d/docs/faq.md#why-are-you-abandoning-vfs-for-git |website=GitHub |publisher=Microsoft |archive-date=May 1, 2023 |archive-url=https://web.archive.org/web/20230501123753/https://github.com/microsoft/VFSForGit/blob/3790eb06e14d88d71af11958414b59fd3cb2e65d/docs/faq.md#why-are-you-abandoning-vfs-for-git |url-status=live |access-date=2023-09-02 }}
-    ```
-
-[^85]:
-    ```{=mediawiki}
-    {{Cite web |title=Microsoft Support Lifecycle |url=http://support.microsoft.com/lifecycle/ |url-status=live |archive-url=https://web.archive.org/web/20081011144824/http://support.microsoft.com/lifecycle/ |archive-date=October 11, 2008 |publisher=Microsoft}}
-    ```
-
-[^86]:
-    ```{=mediawiki}
-    {{Cite web |last=Chen |first=Raymond |title=What was the code name for Windows 7? |url=https://devblogs.microsoft.com/oldnewthing/20190722-00/?p=102724 |website=The Old New Thing |date=July 22, 2019 }}
-    ```
-
-[^87]:
-
-[^88]:
-
-[^89]:
-    ```{=mediawiki}
-    {{Cite web |title=Windows 11 Home and Pro Product Life Cycle |url=https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education |website=Microsoft |language=English }}
-    ```
-
-[^90]:
-    ```{=mediawiki}
-    {{Cite web |title=Desktop Windows Version Market Share Worldwide {{!}}
-    ```
-    StatCounter Global Stats
-    \|url=<https://gs.statcounter.com/windows-version-market-share/desktop/worldwide/#monthly-201706-201806>
-    \|url-status=live
-    \|archive-url=<https://web.archive.org/web/20190420180627/http://gs.statcounter.com/windows-version-market-share/desktop/worldwide#monthly-201706-201806>
-    \|archive-date=April 20, 2019 \|access-date=November 24, 2019
-    \|website=StatCounter Global Stats \|language=en}}
-
-[^91]:
-    ```{=mediawiki}
-    {{Cite web |title=Desktop Operating system market share: August 2021 |url=https://www.netmarketshare.com/operating-system-market-share.aspx?options=%7B%22filter%22%3A%7B%22%24and%22%3A%5B%7B%22deviceType%22%3A%7B%22%24in%22%3A%5B%22Desktop%2Flaptop%22%5D%7D%7D%5D%7D%2C%22dateLabel%22%3A%22Custom%22%2C%22attributes%22%3A%22share%22%2C%22group%22%3A%22platform%22%2C%22sort%22%3A%7B%22share%22%3A-1%7D%2C%22id%22%3A%22platformsDesktop%22%2C%22dateInterval%22%3A%22Monthly%22%2C%22dateStart%22%3A%222021-08%22%2C%22dateEnd%22%3A%222021-08%22%2C%22segments%22%3A%22-1000%22%7D |url-status=live |archive-url=https://web.archive.org/web/20210908052821/https://www.netmarketshare.com/operating-system-market-share.aspx?options=%7B%22filter%22%3A%7B%22%24and%22%3A%5B%7B%22deviceType%22%3A%7B%22%24in%22%3A%5B%22Desktop%2Flaptop%22%5D%7D%7D%5D%7D%2C%22dateLabel%22%3A%22Custom%22%2C%22attributes%22%3A%22share%22%2C%22group%22%3A%22platform%22%2C%22sort%22%3A%7B%22share%22%3A-1%7D%2C%22id%22%3A%22platformsDesktop%22%2C%22dateInterval%22%3A%22Monthly%22%2C%22dateStart%22%3A%222021-08%22%2C%22dateEnd%22%3A%222021-08%22%2C%22segments%22%3A%22-1000%22%7D |archive-date=September 8, 2021 |access-date=September 8, 2021 |website=[[Net Applications]]}}
-    ```
-
-[^92]:
-    ```{=mediawiki}
-    {{Cite web |title=Desktop Operating System Market Share Worldwide: August 2021 |url=https://gs.statcounter.com/os-market-share/desktop/worldwide/#monthly-202108-202108-bar |url-status=live |archive-url=https://archive.today/20200127171354/https://gs.statcounter.com/os-market-share/desktop/worldwide/%23monthly-202001-202001-bar#monthly-202108-202108-bar |archive-date=January 27, 2020 |access-date=September 8, 2021 |website=[[StatCounter]]}}
-    ```
-
-[^93]:
-    ```{=mediawiki}
-    {{Cite web |title=Operating system market share: August 2021 |url=https://www.netmarketshare.com/operating-system-market-share.aspx?options=%7B%22filter%22%3A%7B%7D%2C%22dateLabel%22%3A%22Custom%22%2C%22attributes%22%3A%22share%22%2C%22group%22%3A%22platform%22%2C%22sort%22%3A%7B%22share%22%3A-1%7D%2C%22id%22%3A%22platformsDesktop%22%2C%22dateInterval%22%3A%22Monthly%22%2C%22dateStart%22%3A%222021-08%22%2C%22dateEnd%22%3A%222021-08%22%2C%22segments%22%3A%22-1000%22%7D |url-status=live |archive-url=https://web.archive.org/web/20210908054054/https://www.netmarketshare.com/operating-system-market-share.aspx?options=%7B%22filter%22:%7B%7D,%22dateLabel%22:%22Custom%22,%22attributes%22:%22share%22,%22group%22:%22platform%22,%22sort%22:%7B%22share%22:-1%7D,%22id%22:%22platformsDesktop%22,%22dateInterval%22:%22Monthly%22,%22dateStart%22:%222021-08%22,%22dateEnd%22:%222021-08%22,%22segments%22:%22-1000%22%7D |archive-date=September 8, 2021 |access-date=September 8, 2021 |website=[[Net Applications]]}}
-    ```
-
-[^94]:
-    ```{=mediawiki}
-    {{Cite web |title=Operating System Market Share Worldwide: August 2021 |url=https://gs.statcounter.com/os-market-share#monthly-202108-202108-bar |url-status=live |archive-url=https://web.archive.org/web/20200215213114/https://gs.statcounter.com/os-market-share#monthly-202108-202108-bar |archive-date=February 15, 2020 |access-date=September 8, 2021 |website=[[StatCounter]]}}
-    ```
-
-[^95]:
-    ```{=mediawiki}
-    {{Cite web |date=November 21, 2001 |title=Transcript: Chat with Ed Bott and Carl Siechert, Co-Authors of Microsoft Windows XP Inside Out |url=http://www.microsoft.com/windowsxp/expertzone/chats/transcripts/bottchat.mspx |archive-url=https://web.archive.org/web/20040918191218/http://www.microsoft.com/windowsxp/expertzone/chats/transcripts/bottchat.mspx |archive-date=September 18, 2004 |access-date=April 20, 2019 |publisher=[[Microsoft]]}}
-    ```
-
-[^96]:
-    ```{=mediawiki}
-    {{Cite news |last=Russinovich |first=Mark |date=Apr 30, 1998 |title=Windows NT Security, Part 1 |language=en |work=ITPro Today |url=https://www.itprotoday.com/security/windows-nt-security-part-1 |url-status=live |access-date=2022-09-29 |archive-url=https://web.archive.org/web/20220929082011/https://www.itprotoday.com/security/windows-nt-security-part-1 |archive-date=September 29, 2022}}
-    ```
-
-[^97]:
-    ```{=mediawiki}
-    {{Cite web |last=Bruce Schneier |author-link=Bruce Schneier |date=June 15, 2005 |title=Crypto-Gram Newsletter |url=http://www.schneier.com/crypto-gram-0506.html |website=Schneier.com |url-status=dead |archive-url=https://web.archive.org/web/20070606070525/http://www.schneier.com/crypto-gram-0506.html |archive-date=June 6, 2007 |access-date=April 22, 2007 |publisher=[[BT Counterpane|Counterpane Internet Security, Inc.]]}}
-    ```
-
-[^98]:
-    ```{=mediawiki}
-    {{Cite web |last=Andy Patrizio |date=April 27, 2006 |title=Linux Malware On The Rise |url=http://www.internetnews.com/dev-news/article.php/3601946 |url-status=live |archive-url=https://web.archive.org/web/20120205070731/http://www.internetnews.com/dev-news/article.php/3601946 |archive-date=February 5, 2012 |access-date=January 3, 2011 |website=InternetNews |publisher=[[QuinStreet]]}}
-    ```
-
-[^99]:
-    ```{=mediawiki}
-    {{Cite web |title=Windows intentionally weak on worms, viruses - The Arizona State Press |url=https://www.statepress.com/article/2003/11/windows-intentionally-weak-on-worms-viruses |access-date=2024-06-12 |website=www.statepress.com |language=en-US}}
-    ```
-
-[^100]:
-    ```{=mediawiki}
-    {{Cite web |title=Telephones and Internet Users by Country, 1990 and 2005 |url=http://www.infoplease.com/ipa/A0883396.html |url-status=live |archive-url=https://web.archive.org/web/20090522083608/http://www.infoplease.com/ipa/A0883396.html |archive-date=May 22, 2009 |access-date=June 9, 2009 |publisher=Information Please Database}}
-    ```
-
-[^101]:
-    ```{=mediawiki}
-    {{Cite magazine |last=Gates |first=Bill |title=Bill Gates: Trustworthy Computing |url=https://www.wired.com/2002/01/bill-gates-trustworthy-computing/ |url-status=live |magazine=Wired |language=en-US |issn=1059-1028 |archive-url=https://web.archive.org/web/20220929082019/https://www.wired.com/2002/01/bill-gates-trustworthy-computing/ |archive-date=September 29, 2022 |access-date=2022-09-29}}
-    ```
-
-[^102]:
-    ```{=mediawiki}
-    {{Cite web |last=Verloy |first=Filip |title=20 Years After Bill Gates' Trustworthy Computing Memo, Cybersecurity Issues Are An Even Harder Problem |url=https://nonamesecurity.com/ |url-status=live |archive-url=https://web.archive.org/web/20220929082018/https://nonamesecurity.com/ |archive-date=September 29, 2022 |access-date=2022-09-29 |website=nonamesecurity.com |language=en}}
-    ```
-
-[^103]:
-    ```{=mediawiki}
-    {{Cite web |last=Northrup |first=Tony |date=June 1, 2005 |title=Windows Vista Security and Data Protection Improvements |url=https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-vista/cc507844(v=technet.10) |url-status=live |archive-url=https://web.archive.org/web/20211020154204/https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-vista/cc507844(v=technet.10) |archive-date=October 20, 2021 |access-date=October 20, 2021 |website=[[Microsoft Docs]] |quote=In Windows Vista, the User Account Control (UAC) initiative introduces fundamental operating system changes to enhance the experience for the non-administrative user. |department=[[Microsoft TechNet|TechNet]]}}
-    ```
-
-[^104]:
-    ```{=mediawiki}
-    {{Cite web |last=Kenny Kerr |date=September 29, 2006 |title=Windows Vista for Developers&nbsp;– Part 4&nbsp;– User Account Control |url=http://weblogs.asp.net/kennykerr/archive/2006/09/29/Windows-Vista-for-Developers-_1320_-Part-4-_1320_-User-Account-Control.aspx |url-status=dead |archive-url=https://web.archive.org/web/20070329071440/http://weblogs.asp.net/kennykerr/archive/2006/09/29/Windows-Vista-for-Developers-_1320_-Part-4-_1320_-User-Account-Control.aspx |archive-date=March 29, 2007 |access-date=March 15, 2007}}
-    ```
-
-[^105]:
-    ```{=mediawiki}
-    {{Cite magazine |last=Greenberg |first=Andy |date=March 7, 2017 |title=How the CIA Can Hack Your Phone, PC, and TV (Says WikiLeaks) |language=en-US |magazine=[[WIRED]] |url=https://www.wired.com/2017/03/cia-can-hack-phone-pc-tv-says-wikileaks/ |url-status=live |access-date=December 18, 2018 |archive-url=https://web.archive.org/web/20190320070844/https://www.wired.com/2017/03/cia-can-hack-phone-pc-tv-says-wikileaks/ |archive-date=March 20, 2019}}
-    ```
-
-[^106]:
-    ```{=mediawiki}
-    {{Cite web |date=March 7, 2017 |title=Vault 7: Wikileaks reveals details of CIA's hacks of Android, iPhone Windows, Linux, MacOS, and even Samsung TVs |url=http://www.computing.co.uk/ctg/news/3006021/vault-7-wikileaks-reveals-details-of-cias-hacks-of-android-iphone-windows-linux-macos-and-even-samsung-tvs |url-status=live |archive-url=https://web.archive.org/web/20190412212526/https://www.computing.co.uk/ctg/news/3006021/vault-7-wikileaks-reveals-details-of-cias-hacks-of-android-iphone-windows-linux-macos-and-even-samsung-tvs |archive-date=April 12, 2019 |access-date=December 18, 2018 |website=[[Computing (magazine)|Computing]]}}
-    ```
-
-[^107]:
-    ```{=mediawiki}
-    {{Cite magazine |last=Greenberg |first=Andy |date=August 13, 2019 |title=DejaBlue: New BlueKeep-Style Bugs Renew The Risk Of A Windows worm |magazine=[[Wired (magazine)|wired]] |url=https://www.wired.com/story/dejablue-windows-bugs-worm-rdp/ |url-status=live |access-date=August 15, 2019 |archive-url=https://web.archive.org/web/20210413152701/https://www.wired.com/story/dejablue-windows-bugs-worm-rdp/ |archive-date=April 13, 2021}}
-    ```
-
-[^108]:
-    ```{=mediawiki}
-    {{Cite news |last=Seals |first=Tara |date=August 14, 2019 |title=20-Year-Old Bug in Legacy Microsoft Code Plagues All Windows Users |work=ThreatPost.com |url=https://threatpost.com/20-year-old-bug-legacy-microsoft-windows-users/147336/ |url-status=live |access-date=August 15, 2019 |archive-url=https://web.archive.org/web/20210417180352/https://threatpost.com/20-year-old-bug-legacy-microsoft-windows-users/147336/ |archive-date=April 17, 2021}}
-    ```
-
-[^109]:
-    ```{=mediawiki}
-    {{Cite web |last=Ryan Naraine |author-link=Ryan Naraine |date=June 8, 2005 |title=Microsoft's Security Response Center: How Little Patches Are Made |url=http://www.eweek.com/c/a/Windows/Microsofts-Security-Response-Center-How-Little-Patches-Are-Made/ |access-date=January 3, 2011 |website=[[eWeek]] |publisher=Ziff Davis Enterprise}}
-    ```
-
-[^110]:
-    ```{=mediawiki}
-    {{Cite web |last=John Foley |date=October 20, 2004 |title=Windows XP SP2 Distribution Surpasses 100 Million |url=http://www.informationweek.com/news/security/vulnerabilities/showArticle.jhtml?articleID=50900297 |url-status=live |archive-url=https://web.archive.org/web/20100527044840/http://www.informationweek.com/news/security/vulnerabilities/showArticle.jhtml?articleID=50900297 |archive-date=May 27, 2010 |access-date=January 3, 2011 |website=[[InformationWeek]] |publisher=UBM TechWeb}}
-    ```
-
-[^111]:
-    ```{=mediawiki}
-    {{Cite web |title=Test antivirus software for Windows 10 – June 2022 |url=https://www.av-test.org/en/antivirus/home-windows/ |url-status=live |archive-url=https://web.archive.org/web/20220929082019/https://www.av-test.org/en/antivirus/home-windows/ |archive-date=September 29, 2022 |access-date=2022-09-29 |website=www.av-test.org |language=en-US}}
-    ```
-
-[^112]:
-    ```{=mediawiki}
-    {{cite web |last1=Christoffel |first1=Ryan |title=Microsoft starts campaign to make Windows security more like Mac post-CrowdStrike |url=https://9to5mac.com/2024/07/26/microsoft-starts-campaign-to-make-windows-security-more-like-mac-post-crowdstrike/ |website=9to5Mac |access-date=July 27, 2024 |date=July 26, 2024}}
-    ```
-
-[^113]:
-    ```{=mediawiki}
-    {{Cite news |last=Warren |first=Tom |date=November 19, 2024 |title=Microsoft's new Windows Resiliency Initiative aims to avoid another CrowdStrike incident |url=https://www.theverge.com/2024/11/19/24299873/microsoft-windows-resiliency-initiative-crowdstrike-incident |access-date=November 19, 2024 |work=[[The Verge]] |quote=...and Microsoft is making changes to Windows, too. It's 'gradually moving functionality from C++ implementation to Rust' in Windows, to help further improve the security of the OS.}}
-    ```
-
-[^114]:
-    ```{=mediawiki}
-    {{Cite web |title=Wine |url=http://www.winehq.org/ |url-status=dead |archive-url=https://web.archive.org/web/20140404215516/http://www.winehq.org/ |archive-date=April 4, 2014 |access-date=April 5, 2014 |publisher=Winehq.org}}
-    ```
-
-[^115]:
-    ```{=mediawiki}
-    {{cite web |title=A Student's Dream of Creating A New Operating System Encounters Problems |url=http://chronicle.com/article/A-Students-Dream-of-Creati/103396/ |work=[[The Chronicle of Higher Education]] |date=18 September 1998 |accessdate=17 May 2013}}
-    ```
-
-[^116]:
-    ```{=mediawiki}
-    {{cite web |url=http://www.advogato.org/person/chipx86/diary.html?start=134 |title=Older blog entries for chipx86 |work=Advogato.org |publisher=Advogato |date=27 June 2002 |accessdate=17 May 2013 |archive-date=May 20, 2013 |archive-url=https://web.archive.org/web/20130520072808/http://www.advogato.org/person/chipx86/diary.html?start=134 |url-status=dead }}
-    ```
-
-[^117]:
-    ```{=mediawiki}
-    {{cite web|url=http://features.slashdot.org/story/98/08/31/2231220/freedows-splits |title=Freedows splits |work=[[Slashdot]] |publisher=[[Dice Holdings

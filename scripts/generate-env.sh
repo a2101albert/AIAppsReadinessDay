@@ -81,5 +81,5 @@ else
 fi
 
 echo ""
-echo "🚀 Setup complete! Run 'uv run app' to start the Agent Framework DevUI"
+echo "🚀 Setup complete! Run 'uv run uvicorn app.main:app --reload' to start the App"
 echo ""

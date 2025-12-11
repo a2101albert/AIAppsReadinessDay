@@ -19,6 +19,7 @@ from azure.search.documents.indexes.models import (
     SearchField,
     VectorSearch,
     HnswAlgorithmConfiguration,
+    HnswParameters,
     VectorSearchProfile,
     AzureOpenAIVectorizer,
     AzureOpenAIVectorizerParameters
@@ -132,12 +133,12 @@ def ensure_index():
                         params = algo.get("hnswParameters", {})
                         algorithms.append(HnswAlgorithmConfiguration(
                             name=algo["name"],
-                            parameters={
-                                "m": params.get("m", 4),
-                                "ef_construction": params.get("efConstruction", 400),
-                                "ef_search": params.get("efSearch", 500),
-                                "metric": params.get("metric", "cosine")
-                            }
+                            parameters=HnswParameters(
+                                m=params.get("m", 4),
+                                ef_construction=params.get("efConstruction", 400),
+                                ef_search=params.get("efSearch", 500),
+                                metric=params.get("metric", "cosine"),
+                            )
                         ))
                 
                 # Build vectorizers
@@ -146,17 +147,21 @@ def ensure_index():
                     if vec.get("kind") == "azureOpenAI":
                         params = vec.get("azureOpenAIParameters", {})
                         resource_uri = params.get("resourceUri", "")
-                        # Only add vectorizer if we have a valid resource URI
-                        if resource_uri and resource_uri != "":
+                        deployment_name = params.get("deploymentId", "")
+                        model_name = params.get("modelName", "text-embedding-ada-002")
+                        # Only add vectorizer if we have a valid endpoint and deployment
+                        if resource_uri and deployment_name:
                             vectorizers.append(AzureOpenAIVectorizer(
                                 vectorizer_name=vec["name"],
                                 parameters=AzureOpenAIVectorizerParameters(
-                                    resource_url=resource_uri,
-                                    deployment_name=params.get("deploymentId", ""),
-                                    model_name=params.get("modelName", "text-embedding-ada-002"),
+                                    resource_uri=resource_uri,
+                                    deployment_name=deployment_name,
+                                    model_name=model_name,
                                     api_key=AZURE_OPENAI_API_KEY if AZURE_OPENAI_API_KEY else None
                                 )
                             ))
+                        else:
+                            print("Warning: Skipping Azure OpenAI vectorizer because resourceUri or deploymentId is missing after env substitution.")
                 
                 # Build profiles
                 profiles = []
@@ -210,7 +215,7 @@ for path in glob.glob(os.path.join("data", "kb", "*.md")):
     for i, part in enumerate(parts):
         # extract Source: line anywhere in the chunk
         m = re.search(r"^Source:\s*(.+)$", part, flags=re.MULTILINE)
-        source_url = m.group(1).strip() if m else ''
+        source_url = m.group(1).strip() if m else Path(path).as_posix()
         # remove Source line from content
         content = re.sub(r"^Source:\s*.+$", "", part, flags=re.MULTILINE).strip()
         doc = {

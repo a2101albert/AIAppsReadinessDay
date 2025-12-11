@@ -2,9 +2,15 @@ from __future__ import annotations
 
 import logging
 import re
+import asyncio
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+
+from openai import AzureOpenAI
+
+import semantic_kernel as sk
+from semantic_kernel.connectors.ai.open_ai import AzureTextEmbedding
 
 from opentelemetry import trace
 
@@ -13,6 +19,9 @@ from .tracing import tracer
 
 # Logger for custom events - these will appear in Application Insights as traces/customEvents
 logger = logging.getLogger(__name__)
+
+# Lazy-initialized Semantic Kernel embedding service
+_sk_embedding_service = None
 
 
 @dataclass
@@ -51,7 +60,53 @@ def _load_local_kb() -> list[Passage]:
 LOCAL_KB = _load_local_kb()
 
 
-def retrieve(question: str, top_k: int | None = None) -> list[dict[str, Any]]:
+def _get_sk_embedding_service():
+    """Initialize and cache the Semantic Kernel embedding generator."""
+    global _sk_embedding_service
+    if _sk_embedding_service is not None:
+        return _sk_embedding_service
+    if not settings.AZURE_AI_ENDPOINT or not settings.AZURE_EMBEDDING_DEPLOYMENT_NAME:
+        raise RuntimeError("Embedding configuration is missing")
+
+    kernel = sk.Kernel()
+    kernel.add_text_embedding_generation_service(
+        "azure-embedding",
+        AzureTextEmbedding(
+            deployment_name=settings.AZURE_EMBEDDING_DEPLOYMENT_NAME,
+            endpoint=settings.AZURE_AI_ENDPOINT,
+            api_key=settings.AZURE_OPENAI_API_KEY,
+            api_version=settings.AZURE_OPENAI_API_VERSION,
+        ),
+    )
+    _sk_embedding_service = kernel.get_text_embedding_generation_service("azure-embedding")
+    return _sk_embedding_service
+
+
+
+async def _embed_text(text: str) -> list[float]:
+    """Generate embeddings for text using Semantic Kernel (async)."""
+    if not settings.AZURE_AI_ENDPOINT or not settings.AZURE_EMBEDDING_DEPLOYMENT_NAME:
+        raise RuntimeError("Embedding configuration is missing")
+    try:
+        service = _get_sk_embedding_service()
+        vectors = await service.generate_embeddings_async([text])
+        if not vectors:
+            raise RuntimeError("No embedding returned from Semantic Kernel")
+        first = vectors[0]
+        # Embedding objects expose .vector; fall back to direct list if needed.
+        return getattr(first, "vector", first)
+    except Exception as sk_err:  # pragma: no cover - fallback path
+        logger.warning("Semantic Kernel embedding failed;", extra={
+            "custom_dimensions": {
+                "event_type": "sk_embedding_failure",
+                "error": str(sk_err),
+            }
+        })
+        raise
+
+
+
+async def retrieve(question: str, top_k: int | None = None) -> list[dict[str, Any]]:
     """Retrieve passages from Azure AI Search if configured, else local KB.
     Supports hybrid search (keyword + vector) when vectorizer is configured.
     Returns list of dict {content, source_url, title, score}
@@ -75,17 +130,18 @@ def retrieve(question: str, top_k: int | None = None) -> list[dict[str, Any]]:
             try:
                 from azure.core.credentials import AzureKeyCredential
                 from azure.search.documents import SearchClient
-                from azure.search.documents.models import VectorizableTextQuery
+                from azure.search.documents.models import VectorQuery
 
                 client = SearchClient(settings.AZURE_SEARCH_ENDPOINT, settings.AZURE_SEARCH_INDEX, AzureKeyCredential(settings.AZURE_SEARCH_API_KEY))
                 
-                # Try hybrid search (keyword + vector) using integrated vectorization
+                # Try hybrid search (keyword + vector) using client-side embeddings
                 try:
-                    vector_query = VectorizableTextQuery(
-                        text=question,
+                    embedding = await _embed_text(question)
+                    vector_query = VectorQuery(
+                        vector=embedding,
                         k_nearest_neighbors=top_k,
                         fields="content_vector",
-                        weight=0.5
+                        kind="vector"
                     )
                     search_results = client.search(
                         search_text=question,
@@ -101,7 +157,7 @@ def retrieve(question: str, top_k: int | None = None) -> list[dict[str, Any]]:
                             "query": question,
                             "trace_id": trace_id
                         }
-                    })
+                    })                    
                 except Exception as vector_err:
                     search_results = client.search(question, query_type="simple", top=top_k)
                     span.set_attribute("search_type", "keyword")
@@ -114,7 +170,7 @@ def retrieve(question: str, top_k: int | None = None) -> list[dict[str, Any]]:
                         }
                     })
                 
-                for doc in search_results:
+                for doc in search_results:                    
                     score = doc.get("@search.score", 0.0)
                     results.append({
                         "content": doc.get("content", ""),
@@ -187,10 +243,10 @@ def retrieve(question: str, top_k: int | None = None) -> list[dict[str, Any]]:
         return results
 
 
-def build_timeline(topic: str) -> list[dict[str, Any]]:
+async def build_timeline(topic: str) -> list[dict[str, Any]]:
     """Deliberately buggy sort: lexicographic on date string instead of parsed date."""
     with tracer.start_as_current_span("build_timeline") as span:
-        evidences = retrieve(topic, top_k=5)
+        evidences = await retrieve(topic, top_k=5)
         timeline: list[dict[str, Any]] = []
         for ev in evidences:
             # naive date extraction (not robust)
