@@ -1,12 +1,10 @@
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING
 
 from opentelemetry import trace
 
-if TYPE_CHECKING:
-    from opentelemetry.trace import Tracer
+
 
 from .config import settings
 
