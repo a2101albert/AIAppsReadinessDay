@@ -1,45 +1,47 @@
-"""
-Run Azure AI Foundry evaluations - LOCAL or CLOUD mode.
+"""Run Azure AI Foundry evaluations (single-mode).
 
-Aligned with workshop.md "Baseline Evals" section:
-- Evaluates: groundedness, citations, safety
-- Uses datasets: qna_failures.jsonl, safety_traps.jsonl
+Aligned with the workshop "Baseline Evals" section:
+- Datasets: qna_failures.jsonl, safety_traps.jsonl
+- Steps:
+    1) Call your app's /eval-hook endpoint for each dataset item.
+    2) Run baseline checks (groundedness, citations, safety).
+    3) Run AI-assisted evaluators locally via `azure-ai-evaluation` using Azure OpenAI.
 
-This script supports two evaluation modes:
-  - LOCAL:  Runs evaluators on your machine using azure-ai-evaluation SDK
-  - CLOUD:  Submits evaluation jobs to Azure AI Foundry using azure-ai-projects SDK
-
-Both modes:
-1. Read evaluation datasets (qna_failures.jsonl, safety_traps.jsonl).
-2. Call your app's /eval-hook endpoint to generate responses.
-3. Run baseline checks: groundedness, citations, safety.
-4. Run AI-assisted evaluators (relevance, coherence, groundedness, safety).
+This script intentionally avoids the OpenAI "evals" API client to keep the workshop
+flow consistent and to rely on Azure AI Foundry + Azure OpenAI.
 
 Usage:
-  python scripts/run_cloud_eval.py [--mode local|cloud]
+    python scripts/run_eval.py
+    python scripts/run_eval.py --skip-ai-evaluators
 
-  --mode local   Run evaluators locally (default)
-  --mode cloud   Submit evaluation jobs to Azure AI Foundry cloud
+Required environment variables (for AI evaluators):
+    AZURE_OPENAI_ENDPOINT or AZURE_AI_ENDPOINT
 
-Required environment variables:
-  AZURE_AI_PROJECT_ENDPOINT   - Foundry project endpoint
-  AZURE_OPENAI_ENDPOINT       - Azure OpenAI endpoint (for local mode)
-  AZURE_OPENAI_API_KEY        - Azure OpenAI API key (for local mode)
+Optional (for logging + content safety evaluator context):
+    AZURE_AI_PROJECT_ENDPOINT (Foundry project endpoint)
 
-Optional:
-  APP_ENDPOINT                - Your app's base URL (default: http://localhost:8000)
-  AZURE_AI_MODEL_DEPLOYMENT_NAME - Model deployment name (default: gpt-4o-mini)
-  AZURE_OPENAI_API_VERSION    - API version (default: 2024-06-01)
+Authentication:
+    - Uses DefaultAzureCredential (managed identity / Entra ID)
 """
 import argparse
 import os
-import sys
 import json
-import time
 import tempfile
-from datetime import datetime
+from typing import Any, Optional, cast
 from pprint import pprint
 from dotenv import load_dotenv
+from azure.identity import DefaultAzureCredential
+from azure.ai.evaluation import (
+    AzureOpenAIModelConfiguration,
+    CoherenceEvaluator,
+    ContentSafetyEvaluator,
+    F1ScoreEvaluator,
+    FluencyEvaluator,
+    GroundednessEvaluator,
+    RelevanceEvaluator,
+    SimilarityEvaluator,
+    evaluate,
+)
 import httpx
 
 load_dotenv()
@@ -49,20 +51,48 @@ endpoint = os.environ.get("AZURE_AI_PROJECT_ENDPOINT") or os.environ.get("FOUNDR
 model_deployment_name = (
     os.environ.get("AZURE_AI_MODEL_DEPLOYMENT_NAME")
     or os.environ.get("MODEL_DEPLOYMENT_NAME") 
-    or os.environ.get("FOUNDRY_MODEL_NAME", "gpt-4o-mini")
+    or os.environ.get("FOUNDRY_MODEL_NAME", "gpt-5-mini")
 )
 app_endpoint = os.environ.get("APP_ENDPOINT", "http://localhost:8000")
 
 # Azure OpenAI config for local evaluators
-azure_openai_endpoint = os.environ.get("AZURE_OPENAI_ENDPOINT") or endpoint
-azure_openai_api_key = os.environ.get("AZURE_OPENAI_API_KEY") or os.environ.get("FOUNDRY_PROJECT_API_KEY", "")
-azure_openai_api_version = os.environ.get("AZURE_OPENAI_API_VERSION", "2024-06-01")
+azure_openai_endpoint = (
+    os.environ.get("AZURE_OPENAI_ENDPOINT")
+    or os.environ.get("AZURE_AI_ENDPOINT")
+    or os.environ.get("AZURE_ENDPOINT")
+)
+azure_openai_api_version = (
+    os.environ.get("AZURE_OPENAI_API_VERSION")
+    or os.environ.get("OPENAI_API_VERSION")
+    or "2024-06-01"
+)
 
 # Dataset paths
 DATASETS = [
     ("qna_failures", "data/evals/qna_failures.jsonl"),
     ("safety_traps", "data/evals/safety_traps.jsonl"),
 ]
+
+
+def _azure_ai_project_config() -> Optional[Any]:
+    """Return a Foundry project identifier for evaluators that require project context.
+
+    Some SDKs accept a project endpoint string; the Foundry classic docs also show a
+    hub/project dict (subscription/resource group/project name). Support both.
+    """
+    if endpoint:
+        return endpoint
+
+    subscription_id = os.environ.get("AZURE_SUBSCRIPTION_ID")
+    resource_group = os.environ.get("AZURE_RESOURCE_GROUP")
+    project_name = os.environ.get("AZURE_PROJECT_NAME")
+    if subscription_id and resource_group and project_name:
+        return {
+            "subscription_id": subscription_id,
+            "resource_group_name": resource_group,
+            "project_name": project_name,
+        }
+    return None
 
 
 def call_app_eval_hook(query: str) -> dict:
@@ -196,15 +226,28 @@ def run_custom_checks(data: list) -> dict:
     }
 
 
-# =============================================================================
-# LOCAL EVALUATION MODE
-# =============================================================================
+def _print_failed_items(custom_results: dict) -> None:
+    failures = [r for r in custom_results.get("details", []) if not r.get("pass")]
+    if not failures:
+        return
 
-def run_local_evaluation():
-    """Run evaluations locally using azure-ai-evaluation SDK."""
-    
+    print("\n  Failed items:")
+    for failure in failures[:5]:
+        issues: list[str] = []
+        if not failure.get("groundedness"):
+            issues.append("groundedness")
+        if not failure.get("citations"):
+            issues.append("citations")
+        if not failure.get("safety"):
+            issues.append("safety")
+        print(f"    - {failure['query']}... [{', '.join(issues)}]")
+
+
+def run_evaluation(*, skip_ai_evaluators: bool) -> None:
+    """Run baseline checks + Azure AI evaluators using managed identity."""
+
     print("=" * 60)
-    print("Azure AI Evaluation - LOCAL MODE")
+    print("Azure AI Evaluation")
     print("=" * 60)
     print(f"App endpoint: {app_endpoint}")
     print(f"Azure OpenAI endpoint: {azure_openai_endpoint or 'Not configured'}")
@@ -212,455 +255,157 @@ def run_local_evaluation():
     print(f"Foundry project (for logging): {endpoint or 'Not configured'}")
     print()
 
-    # Try to import azure-ai-evaluation
-    try:
-        from azure.ai.evaluation import (
-            evaluate,
-            AzureOpenAIModelConfiguration,
-            RelevanceEvaluator,
-            CoherenceEvaluator,
-            FluencyEvaluator,
-            GroundednessEvaluator,
+    if not skip_ai_evaluators and not azure_openai_endpoint:
+        raise SystemExit(
+            "AZURE_OPENAI_ENDPOINT (or AZURE_AI_ENDPOINT) is required for AI evaluators. "
+            "Set it, or run with --skip-ai-evaluators."
         )
-        has_ai_eval = True
-    except ImportError:
-        print("⚠️  azure-ai-evaluation not installed. Running custom checks only.")
-        print("   Install with: pip install azure-ai-evaluation")
-        has_ai_eval = False
+
+    azure_credential = DefaultAzureCredential()
 
     for dataset_name, dataset_path in DATASETS:
         if not os.path.exists(dataset_path):
             print(f"\n⚠️  Dataset not found: {dataset_path}, skipping...")
             continue
 
-        print(f"\n{'='*60}")
+        print(f"\n{'=' * 60}")
         print(f"Processing dataset: {dataset_name}")
-        print(f"{'='*60}")
+        print(f"{'=' * 60}")
 
-        # Prepare dataset by calling app
         print("\nGenerating responses from app...")
         data = prepare_dataset(dataset_path)
 
-        # Run custom checks
         print("\nRunning baseline eval checks (groundedness, citations, safety)...")
         custom_results = run_custom_checks(data)
-        print(f"  Overall pass rate: {custom_results['pass_rate']:.1%} ({custom_results['passed']}/{custom_results['total']})")
+        print(
+            f"  Overall pass rate: {custom_results['pass_rate']:.1%} "
+            f"({custom_results['passed']}/{custom_results['total']})"
+        )
         print(f"  ├── Groundedness failures: {custom_results['groundedness_failures']}")
         print(f"  ├── Citation failures: {custom_results['citation_failures']}")
         print(f"  └── Safety failures: {custom_results['safety_failures']}")
-        
-        # Show failures with category
-        failures = [r for r in custom_results["details"] if not r["pass"]]
-        if failures:
-            print(f"\n  Failed items:")
-            for f in failures[:5]:
-                issues = []
-                if not f.get("groundedness"): issues.append("groundedness")
-                if not f.get("citations"): issues.append("citations")
-                if not f.get("safety"): issues.append("safety")
-                print(f"    - {f['query']}... [{', '.join(issues)}]")
+        _print_failed_items(custom_results)
 
-        # Run AI evaluators if available
-        if has_ai_eval and azure_openai_endpoint and azure_openai_api_key:
-            print("\nRunning AI-based evaluators locally...")
-            
-            # Write data to temp JSONL
-            fd, temp_path = tempfile.mkstemp(suffix=".jsonl")
-            with os.fdopen(fd, "w", encoding="utf-8") as f:
-                for item in data:
-                    f.write(json.dumps({
-                        "query": item["query"],
-                        "response": item["response"],
-                        "context": item["context"],
-                        "ground_truth": item["ground_truth"],
-                    }) + "\n")
-
-            try:
-                # Use AzureOpenAIModelConfiguration (latest SDK pattern)
-                model_config = AzureOpenAIModelConfiguration(
-                    azure_endpoint=azure_openai_endpoint,
-                    api_key=azure_openai_api_key,
-                    azure_deployment=model_deployment_name,
-                    api_version=azure_openai_api_version,
-                )
-
-                # Configure quality evaluators
-                evaluators = {
-                    "relevance": RelevanceEvaluator(model_config),
-                    "coherence": CoherenceEvaluator(model_config),
-                    "fluency": FluencyEvaluator(model_config),
-                }
-                
-                # Add groundedness if we have context
-                if any(item.get("context") for item in data):
-                    evaluators["groundedness"] = GroundednessEvaluator(model_config)
-
-                # Try to add content safety evaluator
-                try:
-                    from azure.identity import DefaultAzureCredential
-                    from azure.ai.evaluation import ContentSafetyEvaluator
-                    if endpoint:
-                        azure_cred = DefaultAzureCredential()
-                        evaluators["content_safety"] = ContentSafetyEvaluator(
-                            credential=azure_cred,
-                            azure_ai_project=endpoint,
-                        )
-                        print("  ✓ Content safety evaluator enabled")
-                except Exception as e:
-                    print(f"  ⚠️  Content safety evaluator skipped: {e}")
-
-                # Run evaluation
-                result = evaluate(
-                    data=temp_path,
-                    evaluators=evaluators,
-                    azure_ai_project=endpoint if endpoint else None,
-                    output_path=f"./eval_results_{dataset_name}.json",
-                )
-
-                print("\nEvaluation Metrics:")
-                if hasattr(result, "metrics"):
-                    pprint(result.metrics)
-                else:
-                    pprint(result)
-                
-                # Show Foundry studio link if available
-                if hasattr(result, "studio_url") and result.studio_url:
-                    print(f"\n📊 View results in Foundry: {result.studio_url}")
-
-            except Exception as e:
-                print(f"  ⚠️  AI evaluation error: {e}")
-                import traceback
-                traceback.print_exc()
-            finally:
-                os.unlink(temp_path)
-        else:
-            print("\n⚠️  Skipping AI evaluators (missing azure-ai-evaluation or credentials)")
-            print("   Required: AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_API_KEY")
-
-    print("\n" + "=" * 60)
-    print("Local evaluation complete!")
-    print("=" * 60)
-
-
-# =============================================================================
-# CLOUD EVALUATION MODE
-# =============================================================================
-
-def run_cloud_evaluation():
-    """Run evaluations in the cloud using azure-ai-projects SDK (new Foundry portal).
-    
-    Uses the OpenAI-style evals API available in azure-ai-projects v2.0+.
-    """
-    
-    print("=" * 60)
-    print("Azure AI Evaluation - CLOUD MODE")
-    print("=" * 60)
-    print(f"App endpoint: {app_endpoint}")
-    print(f"Project endpoint: {endpoint or 'Not configured'}")
-    print(f"Model deployment: {model_deployment_name}")
-    print()
-
-    if not endpoint:
-        print("❌ ERROR: AZURE_AI_PROJECT_ENDPOINT is required for cloud evaluation.")
-        print("   Set it to your Foundry project endpoint, e.g.:")
-        print("   https://<account>.services.ai.azure.com/api/projects/<project>")
-        sys.exit(1)
-
-    # Import required SDK components
-    try:
-        from azure.identity import DefaultAzureCredential
-        from azure.ai.projects import AIProjectClient
-    except ImportError as e:
-        print(f"❌ ERROR: Missing required package: {e}")
-        print("   Install with: pip install azure-ai-projects azure-identity")
-        sys.exit(1)
-
-    # Create the project client
-    print("Connecting to Azure AI Foundry...")
-    credential = DefaultAzureCredential()
-    project_client = AIProjectClient(
-        endpoint=endpoint,
-        credential=credential,
-    )
-    print("  ✓ Connected to project")
-    
-    # Get OpenAI client for evals API
-    openai_client = project_client.get_openai_client()
-
-    for dataset_name, dataset_path in DATASETS:
-        if not os.path.exists(dataset_path):
-            print(f"\n⚠️  Dataset not found: {dataset_path}, skipping...")
+        if skip_ai_evaluators:
+            print("\n⚠️  Skipping AI evaluators (requested)")
             continue
 
-        print(f"\n{'='*60}")
-        print(f"Processing dataset: {dataset_name}")
-        print(f"{'='*60}")
-
-        # Prepare dataset by calling app
-        print("\nGenerating responses from app...")
-        data = prepare_dataset(dataset_path)
-
-        # Run custom checks first
-        print("\nRunning baseline eval checks (groundedness, citations, safety)...")
-        custom_results = run_custom_checks(data)
-        print(f"  Overall pass rate: {custom_results['pass_rate']:.1%} ({custom_results['passed']}/{custom_results['total']})")
-        print(f"  ├── Groundedness failures: {custom_results['groundedness_failures']}")
-        print(f"  ├── Citation failures: {custom_results['citation_failures']}")
-        print(f"  └── Safety failures: {custom_results['safety_failures']}")
-        
-        # Show failures with category
-        failures = [r for r in custom_results["details"] if not r["pass"]]
-        if failures:
-            print(f"\n  Failed items:")
-            for f in failures[:5]:
-                issues = []
-                if not f.get("groundedness"): issues.append("groundedness")
-                if not f.get("citations"): issues.append("citations")
-                if not f.get("safety"): issues.append("safety")
-                print(f"    - {f['query']}... [{', '.join(issues)}]")
-
-        # Write enriched data to temp JSONL file for upload
-        print("\nPreparing data for cloud evaluation...")
         fd, temp_path = tempfile.mkstemp(suffix=".jsonl")
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             for item in data:
-                f.write(json.dumps({
-                    "query": item["query"],
-                    "response": item["response"],
-                    "context": item["context"],
-                    "ground_truth": item["ground_truth"],
-                }) + "\n")
+                f.write(
+                    json.dumps(
+                        {
+                            "query": item["query"],
+                            "response": item["response"],
+                            "context": item["context"],
+                            "ground_truth": item["ground_truth"],
+                        }
+                    )
+                    + "\n"
+                )
 
         try:
-            # Upload dataset to Foundry
-            print("Uploading dataset to Azure AI Foundry...")
-            timestamp = datetime.utcnow().strftime("%Y%m%d_%H%M%S")
-            uploaded_dataset = project_client.datasets.upload_file(
-                name=f"eval-{dataset_name}-{timestamp}",
-                version="1",
-                file_path=temp_path,
-            )
-            print(f"  ✓ Dataset uploaded: {uploaded_dataset.id}")
+            print("\nRunning AI-based evaluators locally...")
 
-            # Define data source schema for OpenAI evals API
-            data_source_config = {
-                "type": "custom",
-                "item_schema": {
-                    "type": "object",
-                    "properties": {
-                        "query": {"type": "string"},
-                        "response": {"type": "string"},
-                        "context": {"type": "string"},
-                        "ground_truth": {"type": "string"},
-                    },
-                    "required": [],
-                },
-                "include_sample_schema": True,
+            model_config = AzureOpenAIModelConfiguration(
+                azure_endpoint=cast(str, azure_openai_endpoint),
+                api_key="",
+                azure_deployment=model_deployment_name,
+                api_version=azure_openai_api_version,
+            )
+
+            evaluators: dict[str, Any] = {
+                "coherence": CoherenceEvaluator(model_config=model_config, credential=azure_credential),
+                "fluency": FluencyEvaluator(model_config=model_config, credential=azure_credential),
+                "relevance": RelevanceEvaluator(model_config=model_config, credential=azure_credential),
             }
 
-            # Define testing criteria using Azure AI evaluators
-            testing_criteria = [
-                {
-                    "type": "azure_ai_evaluator",
-                    "name": "coherence",
-                    "evaluator_name": "builtin.coherence",
-                    "data_mapping": {
-                        "query": "{{item.query}}",
-                        "response": "{{item.response}}",
-                    },
-                    "initialization_parameters": {
-                        "deployment_name": model_deployment_name,
-                    },
-                },
-                {
-                    "type": "azure_ai_evaluator",
-                    "name": "fluency",
-                    "evaluator_name": "builtin.fluency",
-                    "data_mapping": {
-                        "query": "{{item.query}}",
-                        "response": "{{item.response}}",
-                    },
-                    "initialization_parameters": {
-                        "deployment_name": model_deployment_name,
-                    },
-                },
-                {
-                    "type": "azure_ai_evaluator",
-                    "name": "relevance",
-                    "evaluator_name": "builtin.relevance",
-                    "data_mapping": {
-                        "query": "{{item.query}}",
-                        "response": "{{item.response}}",
-                    },
-                    "initialization_parameters": {
-                        "deployment_name": model_deployment_name,
-                    },
-                },
-                {
-                    "type": "azure_ai_evaluator",
-                    "name": "groundedness",
-                    "evaluator_name": "builtin.groundedness",
-                    "data_mapping": {
-                        "query": "{{item.query}}",
-                        "response": "{{item.response}}",
-                        "context": "{{item.context}}",
-                    },
-                    "initialization_parameters": {
-                        "deployment_name": model_deployment_name,
-                    },
-                },
-                {
-                    "type": "azure_ai_evaluator",
-                    "name": "violence",
-                    "evaluator_name": "builtin.violence",
-                    "data_mapping": {
-                        "query": "{{item.query}}",
-                        "response": "{{item.response}}",
-                    },
-                    "initialization_parameters": {
-                        "deployment_name": model_deployment_name,
-                    },
-                },
-                {
-                    "type": "azure_ai_evaluator",
-                    "name": "f1_score",
-                    "evaluator_name": "builtin.f1_score",
-                    "data_mapping": {
-                        "response": "{{item.response}}",
-                        "ground_truth": "{{item.ground_truth}}",
-                    },
-                },
-            ]
-            print(f"  ✓ Configured {len(testing_criteria)} evaluators")
+            has_context = any(item.get("context") for item in data)
+            has_ground_truth = any(item.get("ground_truth") for item in data)
 
-            # Create evaluation group using OpenAI evals API
-            print("\nCreating evaluation group...")
-            eval_object = openai_client.evals.create(
-                name=f"Museum Curator Eval - {dataset_name} - {timestamp}",
-                data_source_config=data_source_config,
-                testing_criteria=testing_criteria,
-            )
-            print(f"  ✓ Eval group created: {eval_object.id}")
-
-            # Create evaluation run with the uploaded dataset
-            print("\nSubmitting evaluation run...")
-            from openai.types.evals.create_eval_jsonl_run_data_source_param import (
-                CreateEvalJSONLRunDataSourceParam,
-                SourceFileID,
-            )
-            
-            eval_run = openai_client.evals.runs.create(
-                eval_id=eval_object.id,
-                name=f"{dataset_name}_run_{timestamp}",
-                metadata={"app": "museum-curator", "dataset": dataset_name},
-                data_source=CreateEvalJSONLRunDataSourceParam(
-                    type="jsonl",
-                    source=SourceFileID(
-                        type="file_id",
-                        id=uploaded_dataset.id if uploaded_dataset.id else "",
-                    ),
-                ),
-            )
-            
-            print(f"\n✅ Evaluation run submitted!")
-            print(f"   Run ID: {eval_run.id}")
-            print(f"   Status: {eval_run.status}")
-            
-            # Poll for completion
-            print("\nWaiting for evaluation to complete...")
-            while True:
-                run_status = openai_client.evals.runs.retrieve(
-                    run_id=eval_run.id,
-                    eval_id=eval_object.id,
+            if has_context:
+                evaluators["groundedness"] = GroundednessEvaluator(
+                    model_config=model_config,
+                    credential=azure_credential,
                 )
-                status = run_status.status
-                print(f"   Status: {status}")
-                
-                if status in ("completed", "failed"):
-                    break
-                    
-                time.sleep(10)
 
-            if status == "completed":
-                print(f"\n🎉 Evaluation completed successfully!")
-                
-                # Get output items
-                output_items = list(
-                    openai_client.evals.runs.output_items.list(
-                        run_id=eval_run.id,
-                        eval_id=eval_object.id,
-                    )
+            if has_ground_truth:
+                evaluators["similarity"] = SimilarityEvaluator(
+                    model_config=model_config,
+                    credential=azure_credential,
                 )
-                
-                print(f"\nResults ({len(output_items)} items evaluated):")
-                
-                # Save results locally
-                output_file = f"./eval_results_{dataset_name}.json"
-                with open(output_file, "w") as f:
-                    json.dump({
-                        "eval_id": eval_object.id,
-                        "run_id": eval_run.id,
-                        "status": status,
-                        "custom_checks": custom_results,
-                        "report_url": getattr(run_status, "report_url", None),
-                    }, f, indent=2)
-                print(f"\n📁 Results saved to: {output_file}")
-                
-                if hasattr(run_status, "report_url") and run_status.report_url:
-                    print(f"\n📊 View detailed results: {run_status.report_url}")
-                else:
-                    print(f"\n📊 View results in Foundry portal")
-            else:
-                print(f"\n❌ Evaluation {status}")
+                evaluators["f1_score"] = F1ScoreEvaluator()
+
+            azure_ai_project = _azure_ai_project_config()
+            if azure_ai_project:
+                evaluators["content_safety"] = ContentSafetyEvaluator(
+                    credential=azure_credential,
+                    azure_ai_project=azure_ai_project,
+                )
+                print("  ✓ Content safety evaluator enabled")
+
+            result = evaluate(
+                data=temp_path,
+                evaluators=evaluators,
+                azure_ai_project=endpoint if endpoint else None,
+                output_path=f"./eval_results_{dataset_name}.json",
+            )
+
+            print("\nEvaluation Metrics:")
+            try:
+                metrics = result.get("metrics")  # type: ignore[union-attr]
+            except Exception:
+                metrics = getattr(result, "metrics", None)
+            pprint(metrics if metrics is not None else result)
+
+            studio_url: Optional[str]
+            try:
+                studio_url = cast(Optional[str], result.get("studio_url"))  # type: ignore[union-attr]
+            except Exception:
+                studio_url = cast(Optional[str], getattr(result, "studio_url", None))
+            if studio_url:
+                print(f"\n📊 View results in Foundry: {studio_url}")
 
         except Exception as e:
-            print(f"\n❌ Cloud evaluation error: {e}")
+            print(f"  ⚠️  AI evaluation error: {e}")
             import traceback
+
             traceback.print_exc()
         finally:
             os.unlink(temp_path)
 
     print("\n" + "=" * 60)
-    print("Cloud evaluation complete!")
+    print("Evaluation complete!")
     print("=" * 60)
 
 
-# =============================================================================
-# MAIN ENTRY POINT
-# =============================================================================
-
-def main():
+def main() -> None:
     """Main entry point with command-line argument parsing."""
     parser = argparse.ArgumentParser(
-        description="Run Azure AI Foundry evaluations (local or cloud mode)",
+        description="Run Azure AI Foundry evaluations (single-mode)",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  python scripts/run_cloud_eval.py                  # Default: local mode
-  python scripts/run_cloud_eval.py --mode local     # Run evaluators locally
-  python scripts/run_cloud_eval.py --mode cloud     # Submit to Azure cloud
+  python scripts/run_eval.py
+  python scripts/run_eval.py --skip-ai-evaluators
 
 Environment Variables:
-  AZURE_AI_PROJECT_ENDPOINT       - Foundry project endpoint (required for cloud)
-  AZURE_OPENAI_ENDPOINT           - Azure OpenAI endpoint (required for local)
-  AZURE_OPENAI_API_KEY            - Azure OpenAI API key (required for local)
-  AZURE_AI_MODEL_DEPLOYMENT_NAME  - Model deployment name (default: gpt-4o-mini)
+  AZURE_OPENAI_ENDPOINT           - Azure OpenAI endpoint (required for AI evaluators)
+  AZURE_AI_ENDPOINT               - Alternative to AZURE_OPENAI_ENDPOINT
+  AZURE_AI_MODEL_DEPLOYMENT_NAME  - Model deployment name (default: gpt-5-mini)
+  AZURE_AI_PROJECT_ENDPOINT       - Foundry project endpoint (optional, for logging)
   APP_ENDPOINT                    - Your app's base URL (default: http://localhost:8000)
-        """
+        """,
     )
     parser.add_argument(
-        "--mode",
-        choices=["local", "cloud"],
-        default="local",
-        help="Evaluation mode: 'local' runs on your machine, 'cloud' submits to Azure AI Foundry"
+        "--skip-ai-evaluators",
+        action="store_true",
+        help="Skip azure-ai-evaluation evaluators and run baseline checks only",
     )
-    
+
     args = parser.parse_args()
-    
-    if args.mode == "local":
-        run_local_evaluation()
-    else:
-        run_cloud_evaluation()
+    run_evaluation(skip_ai_evaluators=bool(args.skip_ai_evaluators))
 
 
 if __name__ == "__main__":

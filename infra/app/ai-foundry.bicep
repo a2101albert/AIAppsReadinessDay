@@ -6,9 +6,9 @@ param projectDescription string = 'AI Agents Project'
 param projectDisplayName string
 
 // Model deployment parameters
-param modelName string = 'gpt-5-mini'
+param modelName string = 'gpt-4o-mini'
 param modelFormat string = 'OpenAI'
-param modelVersion string = '2025-08-07'
+param modelVersion string = '2024-07-18'
 param modelSkuName string = 'GlobalStandard'
 param modelCapacity int = 100
 

@@ -11,7 +11,11 @@ class Settings:
     # Azure AI Foundry settings (aligned with Bicep outputs)
     AZURE_AI_PROJECT_ENDPOINT: str | None = os.getenv("AZURE_AI_PROJECT_ENDPOINT")
     AZURE_AI_MODEL_DEPLOYMENT_NAME: str | None = os.getenv("AZURE_AI_MODEL_DEPLOYMENT_NAME")
-    AZURE_OPENAI_API_VERSION: str = os.getenv("AZURE_OPENAI_API_VERSION", "2024-12-01-preview")
+    AZURE_OPENAI_API_VERSION: str = (
+        os.getenv("AZURE_OPENAI_API_VERSION")
+        or os.getenv("OPENAI_API_VERSION")
+        or "2024-12-01-preview"
+    )
     AZURE_AI_ENDPOINT: str | None = os.getenv("AZURE_AI_ENDPOINT")
     AZURE_EMBEDDING_DEPLOYMENT_NAME: str | None = os.getenv("AZURE_EMBEDDING_DEPLOYMENT_NAME")
     AZURE_OPENAI_API_KEY: str | None = os.getenv("AZURE_OPENAI_API_KEY")
