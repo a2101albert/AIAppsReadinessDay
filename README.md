@@ -35,14 +35,6 @@ This will:
 > - Windows: `./scripts/generate-env.ps1`
 > - Linux/macOS: `./scripts/generate-env.sh`
 
-### Option 2: Local Development Only
-
-```bash
-# Install uv if you haven't already: https://docs.astral.sh/uv/getting-started/installation/
-uv sync
-cp .env.example .env
-# Edit .env with your Azure endpoints (or leave empty for local fallback)
-```
 
 ### Run the Application
 
