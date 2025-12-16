@@ -6,8 +6,6 @@ import os
 from opentelemetry import trace
 from opentelemetry.trace import Tracer
 
-
-
 from .config import settings
 
 _initialized: bool = False
@@ -40,7 +38,7 @@ def init_tracing(service_name: str = "museum-curator") -> Tracer:
 
     # Ensure a stable service name for whichever exporter path is used.
     os.environ.setdefault("OTEL_SERVICE_NAME", service_name)
-    
+
     # Prefer Application Insights if connection string is available
     if settings.APPLICATIONINSIGHTS_CONNECTION_STRING:
         from azure.monitor.opentelemetry import configure_azure_monitor
@@ -55,7 +53,7 @@ def init_tracing(service_name: str = "museum-curator") -> Tracer:
         from opentelemetry.sdk.resources import Resource
         from opentelemetry.sdk.trace import TracerProvider
         from opentelemetry.sdk.trace.export import BatchSpanProcessor
-        
+
         resource = Resource.create({"service.name": service_name})
         provider = TracerProvider(resource=resource)
         exporter = OTLPSpanExporter(endpoint=settings.OTLP_ENDPOINT)
@@ -68,7 +66,7 @@ def init_tracing(service_name: str = "museum-curator") -> Tracer:
             "Tracing NOT initialized: Set APPLICATIONINSIGHTS_CONNECTION_STRING or OTLP_ENDPOINT"
         )
         print("⚠ Tracing NOT initialized: Set APPLICATIONINSIGHTS_CONNECTION_STRING or OTLP_ENDPOINT")
-    
+
     _initialized = True
     return trace.get_tracer(service_name)
 

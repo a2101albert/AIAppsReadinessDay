@@ -4,6 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from azure.identity import DefaultAzureCredential
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -11,7 +12,6 @@ from pydantic import BaseModel
 from semantic_kernel import Kernel
 from semantic_kernel.connectors.ai.open_ai import AzureChatCompletion, AzureChatPromptExecutionSettings
 from semantic_kernel.contents import ChatHistory
-from azure.identity  import DefaultAzureCredential
 
 from .config import settings
 from .filters import apply_custom_filters
@@ -26,10 +26,10 @@ chat_service: AzureChatCompletion | None = None
 if settings.AZURE_AI_ENDPOINT:
     try:
         from azure.identity import DefaultAzureCredential
-        
+
         credential = DefaultAzureCredential()
         deployment_name = settings.AZURE_AI_MODEL_DEPLOYMENT_NAME or "gpt-4o-mini"
-    
+
         kernel = Kernel()
         chat_service = AzureChatCompletion(
             deployment_name=deployment_name,
@@ -112,7 +112,7 @@ async def compose_answer(question: str, evidences: list[dict[str, Any]]) -> str:
             # Note: Reasoning models use tokens for internal reasoning, so we need
             # a higher limit to leave room for the actual response output
             execution_settings = AzureChatPromptExecutionSettings(
-                max_completion_tokens=4000                
+                max_completion_tokens=4000
             )
             response = await chat_service.get_chat_message_contents(
                 chat_history=chat_history,
@@ -144,7 +144,7 @@ async def compose_answer(question: str, evidences: list[dict[str, Any]]) -> str:
         # Clean up extra whitespace
         text = re.sub(r'\s+', ' ', text).strip()
         return text
-    
+
     chunks = [clean_wiki_markup(e.get("content", "").strip()[:200]) for e in evidences]
     ans = f"Based on available evidence, here is a concise answer about: {question}.\n\n" + "\n\n".join(chunks)
     ans += "\n\n## Citations\n" + "\n".join([f"- {e.get('source_url','')}" for e in evidences])

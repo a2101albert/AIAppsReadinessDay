@@ -2,17 +2,13 @@ from __future__ import annotations
 
 import logging
 import re
-import asyncio
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from openai import AzureOpenAI
-
 import semantic_kernel as sk
-from semantic_kernel.connectors.ai.open_ai import AzureTextEmbedding
-
 from opentelemetry import trace
+from semantic_kernel.connectors.ai.open_ai import AzureTextEmbedding
 
 from .config import settings
 from .tracing import tracer
@@ -117,23 +113,23 @@ async def retrieve(question: str, top_k: int | None = None) -> list[dict[str, An
         span.set_attribute("top_k", top_k)
         span.set_attribute("chunk_size", settings.CHUNK_SIZE)
         results: list[dict[str, Any]] = []
-        
+
         # Get current trace context for correlation
         current_span = trace.get_current_span()
         trace_id = format(current_span.get_span_context().trace_id, '032x')
-        
+
         if settings.AZURE_SEARCH_ENDPOINT and settings.AZURE_SEARCH_API_KEY:
             span.set_attribute("search_backend", "azure_ai_search")
             span.set_attribute("search_endpoint", settings.AZURE_SEARCH_ENDPOINT)
             span.set_attribute("search_index", settings.AZURE_SEARCH_INDEX)
-            
+
             try:
                 from azure.core.credentials import AzureKeyCredential
                 from azure.search.documents import SearchClient
                 from azure.search.documents.models import VectorQuery
 
                 client = SearchClient(settings.AZURE_SEARCH_ENDPOINT, settings.AZURE_SEARCH_INDEX, AzureKeyCredential(settings.AZURE_SEARCH_API_KEY))
-                
+
                 # Try hybrid search (keyword + vector) using client-side embeddings
                 try:
                     embedding = await _embed_text(question)
@@ -157,7 +153,7 @@ async def retrieve(question: str, top_k: int | None = None) -> list[dict[str, An
                             "query": question,
                             "trace_id": trace_id
                         }
-                    })                    
+                    })
                 except Exception as vector_err:
                     search_results = client.search(question, query_type="simple", top=top_k)
                     span.set_attribute("search_type", "keyword")
@@ -169,8 +165,8 @@ async def retrieve(question: str, top_k: int | None = None) -> list[dict[str, An
                             "trace_id": trace_id
                         }
                     })
-                
-                for doc in search_results:                    
+
+                for doc in search_results:
                     score = doc.get("@search.score", 0.0)
                     results.append({
                         "content": doc.get("content", ""),
@@ -178,7 +174,7 @@ async def retrieve(question: str, top_k: int | None = None) -> list[dict[str, An
                         "title": doc.get("title", ""),
                         "score": score
                     })
-                
+
                 # Log search results - these appear as traces in the transaction
                 if results:
                     logger.info("Documents found", extra={
@@ -199,7 +195,7 @@ async def retrieve(question: str, top_k: int | None = None) -> list[dict[str, An
                             "trace_id": trace_id
                         }
                     })
-                    
+
             except Exception as e:
                 span.record_exception(e)
                 span.set_attribute("search_error", str(e))
@@ -221,7 +217,7 @@ async def retrieve(question: str, top_k: int | None = None) -> list[dict[str, An
                     "trace_id": trace_id
                 }
             })
-            
+
             for p in LOCAL_KB:
                 score = sum(1 for w in question.lower().split() if w in p.content.lower())
                 results.append({
@@ -230,16 +226,16 @@ async def retrieve(question: str, top_k: int | None = None) -> list[dict[str, An
                     "title": p.title,
                     "score": float(score)
                 })
-            
+
         results = sorted(results, key=lambda r: r.get("score", 0.0), reverse=True)[:top_k]
-        
+
         # Final result summary
         span.set_attribute("documents_retrieved", len(results))
         span.set_attribute("has_results", len(results) > 0)
         if results:
             span.set_attribute("result_titles", ", ".join([r["title"] for r in results]))
             span.set_attribute("top_score", results[0]["score"])
-        
+
         return results
 
 
