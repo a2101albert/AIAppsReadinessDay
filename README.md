@@ -83,11 +83,9 @@ Use datasets in `data/evals/*.jsonl`. The baseline behavior is **intentionally w
 # Make sure the app server is running first
 uv run uvicorn app.main:app --reload
 
-# Run evaluations locally (recommended)
-uv run python scripts/run_eval.py --mode local
+# Run evaluations
+uv run python scripts/run_eval.py
 
-# Or run in Azure AI Foundry cloud
-uv run python scripts/run_eval.py --mode cloud
 ```
 
 **Datasets used:**
@@ -151,7 +149,7 @@ This workshop walks you through improving the baseline RAG application by fixing
 Run the evaluation script to observe failures in groundedness, citations, and safety:
 
 ```bash
-uv run python scripts/run_eval.py --mode local
+uv run python scripts/run_eval.py
 ```
 
 Observe the failures – these are the baseline you'll improve in subsequent exercises.
