@@ -36,9 +36,10 @@ param environmentName string
 @metadata({
   azd: {
     type: 'location'
+    default: 'swedencentral'
   }
 })
-param location string = 'swedencentral'
+param location string
 
 // Infrastructure resource parameters
 param containerRegistryName string = ''
